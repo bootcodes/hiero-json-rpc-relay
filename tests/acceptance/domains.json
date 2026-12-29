@@ -1,0 +1,107 @@
+{
+  "domains": {
+    "@domain-blocks": {
+      "name": "Blocks",
+      "methods": [
+        "eth_blockNumber",
+        "eth_getBlockByHash",
+        "eth_getBlockByNumber",
+        "eth_getBlockReceipts",
+        "eth_getBlockTransactionCountByHash",
+        "eth_getBlockTransactionCountByNumber",
+        "eth_getUncleByBlockHashAndIndex",
+        "eth_getUncleByBlockNumberAndIndex",
+        "eth_getUncleCountByBlockHash",
+        "eth_getUncleCountByBlockNumber"
+      ]
+    },
+    "@domain-tx-reads": {
+      "name": "Transaction reads",
+      "methods": [
+        "eth_getTransactionByBlockHashAndIndex",
+        "eth_getTransactionByBlockNumberAndIndex",
+        "eth_getTransactionByHash",
+        "eth_getTransactionReceipt"
+      ]
+    },
+    "@domain-tx-submit": {
+      "name": "Transaction submit",
+      "methods": ["eth_sendRawTransaction", "eth_sendTransaction", "eth_sign", "eth_signTransaction"]
+    },
+    "@domain-contract-exec": {
+      "name": "Contract execution",
+      "methods": ["eth_call", "eth_createAccessList", "eth_estimateGas", "eth_simulateV1"]
+    },
+    "@domain-account-state": {
+      "name": "Account state",
+      "methods": [
+        "eth_accounts",
+        "eth_getBalance",
+        "eth_getCode",
+        "eth_getProof",
+        "eth_getStorageAt",
+        "eth_getTransactionCount"
+      ]
+    },
+    "@domain-logs-filters": {
+      "name": "Logs & filters",
+      "methods": [
+        "eth_getFilterChanges",
+        "eth_getFilterLogs",
+        "eth_getLogs",
+        "eth_newBlockFilter",
+        "eth_newFilter",
+        "eth_newPendingTransactionFilter",
+        "eth_uninstallFilter"
+      ]
+    },
+    "@domain-fees": {
+      "name": "Fees",
+      "methods": ["eth_blobBaseFee", "eth_feeHistory", "eth_gasPrice", "eth_maxPriorityFeePerGas"]
+    },
+    "@domain-debug-trace": {
+      "name": "Debug & trace",
+      "methods": [
+        "admin_getTransactionTraceByHash",
+        "debug_getBadBlocks",
+        "debug_getRawBlock",
+        "debug_getRawHeader",
+        "debug_getRawReceipts",
+        "debug_getRawTransaction",
+        "debug_traceBlockByHash",
+        "debug_traceBlockByNumber",
+        "debug_traceTransaction"
+      ]
+    },
+    "@domain-txpool": {
+      "name": "Txpool",
+      "methods": ["txpool_content", "txpool_contentFrom", "txpool_status"]
+    },
+    "@domain-static": {
+      "name": "Static & network",
+      "methods": [
+        "eth_chainId",
+        "eth_coinbase",
+        "eth_getWork",
+        "eth_hashrate",
+        "eth_mining",
+        "eth_protocolVersion",
+        "eth_submitHashrate",
+        "eth_submitWork",
+        "eth_syncing",
+        "net_listening",
+        "net_peerCount",
+        "net_version",
+        "web3_clientVersion",
+        "web3_sha3"
+      ]
+    }
+  },
+  "crossCutting": {
+    "@xcut-ws": { "name": "WS transport" },
+    "@xcut-rate-limit": { "name": "Rate limiting" },
+    "@xcut-http": { "name": "HTTP transport & compliance" },
+    "@xcut-hbar-limiter": { "name": "HBAR limiter" },
+    "@xcut-server-config": { "name": "Server config & cache" }
+  }
+}
