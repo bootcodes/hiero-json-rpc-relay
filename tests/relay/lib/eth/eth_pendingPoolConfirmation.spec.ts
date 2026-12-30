@@ -13,9 +13,9 @@ import { RedisPendingTransactionStorage } from '../../../../src/relay/lib/servic
 import { TransactionPoolService } from '../../../../src/relay/lib/services/transactionPoolService/transactionPoolService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { useInMemoryRedisServer } from '../../helpers';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useInMemoryRedisServer } from '../../../harness/lifecycle/redis';
 import { DEFAULT_LOGS_3 } from './eth-config';
-import { generateEthTestEnv } from './eth-helpers';
 
 describe('pending pool confirmation from eth_getTransactionReceipt and eth_getTransactionByHash', function () {
   this.timeout(10000);

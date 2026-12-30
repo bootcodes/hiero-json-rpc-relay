@@ -6,7 +6,7 @@ import { pino } from 'pino';
 import { createClient, type RedisClientType } from 'redis';
 
 import { RedisPendingTransactionStorage } from '../../../../../src/relay/lib/services/transactionPoolService/RedisPendingTransactionStorage';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

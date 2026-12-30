@@ -28,7 +28,8 @@ import { SubscriptionTier } from '../../../../src/relay/lib/db/types/hbarLimiter
 import { CacheClientFactory } from '../../../../src/relay/lib/factories/cacheClientFactory';
 import { type SpendingPlanConfig } from '../../../../src/relay/lib/types/spendingPlanConfig';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { toHex, useInMemoryRedisServer, verifyResult } from '../../helpers';
+import { useInMemoryRedisServer } from '../../../harness/lifecycle/redis';
+import { toHex, verifyResult } from '../../helpers';
 
 chai.use(chaiAsPromised);
 

@@ -8,7 +8,7 @@ import * as sinon from 'sinon';
 
 import { RedisRateLimitStore } from '../../../../../src/relay/lib/services/rateLimiterService/RedisRateLimitStore';
 import { RateLimitKey } from '../../../../../src/relay/lib/types/rateLimiter';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 describe('RedisRateLimitStore Test Suite', function () {
   this.timeout(10000);

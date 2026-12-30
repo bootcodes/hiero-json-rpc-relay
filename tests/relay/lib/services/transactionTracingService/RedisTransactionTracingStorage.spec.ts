@@ -8,7 +8,7 @@ import { createClient, type RedisClientType } from 'redis';
 import { TRACE_HASH_KEY_PREFIX } from '../../../../../src/relay/lib/services/transactionTracingService/constants';
 import { RedisTransactionTracingStorage } from '../../../../../src/relay/lib/services/transactionTracingService/RedisTransactionTracingStorage';
 import { type TransactionTraceRecord } from '../../../../../src/relay/lib/types/transactionTracing';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

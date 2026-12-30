@@ -11,7 +11,7 @@ import { LocalLRUCache } from '../../../../../src/relay/lib/clients/cache/localL
 import { RedisClientManager } from '../../../../../src/relay/lib/clients/redisClientManager';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
 import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

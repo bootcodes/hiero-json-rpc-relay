@@ -13,8 +13,8 @@ import {
 } from '../../../../../src/relay/lib/services/lockService/LockMetricsService';
 import { RedisLockStrategy } from '../../../../../src/relay/lib/services/lockService/RedisLockStrategy';
 import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 import { assertExists } from '../../../../helpers/typeAssertions';
-import { useInMemoryRedisServer } from '../../../helpers';
 
 use(chaiAsPromised);
 

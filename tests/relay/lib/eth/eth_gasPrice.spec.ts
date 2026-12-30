@@ -7,10 +7,10 @@ import { numberTo0x } from '../../../../src/relay/formatters';
 import constants from '../../../../src/relay/lib/constants';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import { toHex } from '../../helpers';
 import { DEFAULT_NETWORK_FEES, NOT_FOUND_RES } from './eth-config';
-import { generateEthTestEnv } from './eth-helpers';
 
 use(chaiAsPromised);
 

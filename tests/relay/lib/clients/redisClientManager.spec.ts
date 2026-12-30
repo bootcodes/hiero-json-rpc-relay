@@ -7,7 +7,7 @@ import { TimeoutError } from 'redis';
 
 import { RedisClientManager } from '../../../../src/relay/lib/clients/redisClientManager';
 import { RegistryFactory } from '../../../../src/relay/lib/factories/registryFactory';
-import { useInMemoryRedisServer } from '../../helpers';
+import { useInMemoryRedisServer } from '../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

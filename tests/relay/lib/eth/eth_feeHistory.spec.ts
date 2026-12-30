@@ -8,6 +8,7 @@ import { numberTo0x } from '../../../../src/relay/formatters';
 import constants from '../../../../src/relay/lib/constants';
 import { type IFeeHistory, RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import {
   BASE_FEE_PER_GAS_HEX,
   BLOCK_NUMBER_2,
@@ -18,7 +19,6 @@ import {
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
 } from './eth-config';
-import { generateEthTestEnv } from './eth-helpers';
 use(chaiAsPromised);
 
 type FeeHistoryResult = { [K in keyof IFeeHistory]-?: NonNullable<IFeeHistory[K]> };

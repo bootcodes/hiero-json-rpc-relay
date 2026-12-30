@@ -14,6 +14,7 @@ import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type IGetLogsParams, RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
@@ -49,7 +50,7 @@ import {
   DEFAULT_NULL_LOG_TOPICS,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
+import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

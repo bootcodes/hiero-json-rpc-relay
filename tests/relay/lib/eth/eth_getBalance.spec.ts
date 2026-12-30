@@ -14,6 +14,7 @@ import { type EthImpl } from '../../../../src/relay/lib/eth';
 import { type AccountService, type CommonService } from '../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { buildCryptoTransferTransaction, mockWorkersPool } from '../../helpers';
 import {
   BLOCK_TIMESTAMP,
@@ -31,7 +32,7 @@ import {
   NOT_FOUND_RES,
   TINYBAR_TO_WEIBAR_COEF_BIGINT,
 } from './eth-config';
-import { balancesByAccountIdByTimestampURL, generateEthTestEnv } from './eth-helpers';
+import { balancesByAccountIdByTimestampURL } from './eth-helpers';
 
 use(chaiAsPromised);
 

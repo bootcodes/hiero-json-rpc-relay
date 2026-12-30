@@ -11,6 +11,7 @@ import { type Block } from '../../../../src/relay/lib/model';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { requestAbortReason } from '../../../../src/relay/lib/utils/requestAbort';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import { defaultErrorMessageHex } from '../../helpers';
 import {
@@ -22,7 +23,6 @@ import {
   GAS_USED_1,
   GAS_USED_2,
 } from './eth-config';
-import { generateEthTestEnv } from './eth-helpers';
 
 use(chaiAsPromised);
 

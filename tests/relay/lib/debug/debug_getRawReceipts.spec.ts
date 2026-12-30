@@ -8,8 +8,8 @@ import { ConfigService } from '../../../../src/config-service/services';
 import { DebugImpl } from '../../../../src/relay/lib/debug';
 import { type Log } from '../../../../src/relay/lib/model';
 import { type MirrorNodeBlock, type MirrorNodeContractResult, RequestDetails } from '../../../../src/relay/lib/types';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { mockWorkersPool } from '../../helpers';
-import { generateEthTestEnv } from '../eth/eth-helpers';
 
 describe('debug_getRawReceipts', function () {
   this.timeout(10000);

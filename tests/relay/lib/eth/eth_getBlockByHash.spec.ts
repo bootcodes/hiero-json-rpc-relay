@@ -9,6 +9,7 @@ import { ASCIIToHex, numberTo0x, prepend0x } from '../../../../src/relay/formatt
 import { SDKClient } from '../../../../src/relay/lib/clients';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
@@ -49,7 +50,7 @@ import {
   NO_SUCH_BLOCK_EXISTS_RES,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
+import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

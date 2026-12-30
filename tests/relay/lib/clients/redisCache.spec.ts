@@ -7,7 +7,7 @@ import sinon from 'sinon';
 
 import { RedisCache } from '../../../../src/relay/lib/clients';
 import { RedisClientManager } from '../../../../src/relay/lib/clients/redisClientManager';
-import { useInMemoryRedisServer } from '../../helpers';
+import { useInMemoryRedisServer } from '../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

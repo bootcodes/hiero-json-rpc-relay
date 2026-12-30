@@ -17,10 +17,11 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { type TransactionPoolService } from '../../../../src/relay/lib/types/transactionPool';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import { defaultDetailedContractResults, mockData } from '../../helpers';
 import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
+import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

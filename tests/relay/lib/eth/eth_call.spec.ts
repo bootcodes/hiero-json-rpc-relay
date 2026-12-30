@@ -25,6 +25,7 @@ import {
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import {
   defaultCallData,
@@ -53,7 +54,7 @@ import {
   ONE_TINYBAR_IN_WEI_HEX,
   WRONG_CONTRACT_ADDRESS,
 } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv, type SdkClientProvider } from './eth-helpers';
+import { asSdkClientProvider, type SdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

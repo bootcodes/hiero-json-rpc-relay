@@ -4,9 +4,7 @@ import { Hbar, HbarUnit } from '@hiero-ledger/sdk';
 import { expect } from 'chai';
 import crypto from 'crypto';
 import { ethers } from 'ethers';
-import { type Logger } from 'pino';
 import type Piscina from 'piscina';
-import { type RedisClientType } from 'redis';
 import * as sinon from 'sinon';
 
 import { ConfigService } from '../../src/config-service/services';
@@ -14,7 +12,6 @@ import { type Eth, type JsonRpcError, type Relay } from '../../src/relay';
 import { numberTo0x, toHash32 } from '../../src/relay/formatters';
 import { type ICacheClient } from '../../src/relay/lib/clients/cache/ICacheClient';
 import { type MirrorNodeClient } from '../../src/relay/lib/clients/mirrorNodeClient';
-import { RedisClientManager } from '../../src/relay/lib/clients/redisClientManager';
 import constants from '../../src/relay/lib/constants';
 import { type Log } from '../../src/relay/lib/model';
 import { type ContractService } from '../../src/relay/lib/services/ethService/contractService/ContractService';
@@ -30,8 +27,6 @@ import {
   type RequestDetails,
 } from '../../src/relay/lib/types';
 import { ConfigServiceTestHelper } from '../config-service/configServiceTestHelper';
-import { overrideEnvsInMochaDescribe } from '../harness/env/overrideEnvs';
-import { RedisInMemoryServer } from './redisInMemoryServer';
 
 export interface RelayInternals {
   ensureOperatorHasBalance(): Promise<void>;
@@ -1079,31 +1074,6 @@ export const calculateTxRecordChargeAmount = (exchangeRateIncents: number): numb
   const txQueryCostInCents = constants.NETWORK_FEES_IN_CENTS.TRANSACTION_GET_RECORD;
   const hbarToTinybar = Hbar.from(1, HbarUnit.Hbar).toTinybars().toNumber();
   return Math.round((txQueryCostInCents / exchangeRateIncents) * hbarToTinybar);
-};
-
-export const useInMemoryRedisServer = (logger: Logger, port: number): void => {
-  overrideEnvsInMochaDescribe({ TEST: false, REDIS_ENABLED: true, REDIS_URL: `redis://127.0.0.1:${port}` });
-
-  let redisInMemoryServer: RedisInMemoryServer;
-
-  before(async () => {
-    redisInMemoryServer = await startRedisInMemoryServer(logger, port);
-    (RedisClientManager as unknown as { client: RedisClientType | null }).client = null;
-  });
-
-  after(async () => {
-    await stopRedisInMemoryServer(redisInMemoryServer);
-  });
-};
-
-export const startRedisInMemoryServer = async (logger: Logger, port: number): Promise<RedisInMemoryServer> => {
-  const redisInMemoryServer = new RedisInMemoryServer(logger.child({ module: 'RedisInMemoryServer' }), port);
-  await redisInMemoryServer.start();
-  return redisInMemoryServer;
-};
-
-export const stopRedisInMemoryServer = async (redisInMemoryServer: RedisInMemoryServer): Promise<void> => {
-  await redisInMemoryServer.stop();
 };
 
 export const estimateFileTransactionsFee = (

@@ -19,7 +19,7 @@ import { type IHbarSpendingRecord } from '../../../../../src/relay/lib/db/types/
 import { SubscriptionTier } from '../../../../../src/relay/lib/db/types/hbarLimiter/subscriptionTier';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
 import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

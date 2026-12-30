@@ -7,7 +7,7 @@ import { createClient, type RedisClientType } from 'redis';
 
 import constants from '../../../../../src/relay/lib/constants';
 import { RedisTransactionTimestampIndex } from '../../../../../src/relay/lib/services/transactionTimestampIndexService/RedisTransactionTimestampIndex';
-import { useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../../harness/lifecycle/redis';
 
 chai.use(chaiAsPromised);
 

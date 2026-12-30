@@ -37,10 +37,10 @@ import {
   RequestDetails,
 } from '../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../harness/lifecycle/ethTestEnv';
 import { assertExists } from '../../helpers/typeAssertions';
 import RelayAssertions from '../assertions';
 import { getQueryParams } from '../helpers';
-import { generateEthTestEnv } from './eth/eth-helpers';
 
 type SyntheticContractResult = Omit<MirrorNodeContractResult, 'gas_consumed' | 'nonce'> & {
   gas_consumed: null;

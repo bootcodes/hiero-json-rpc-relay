@@ -6,9 +6,9 @@ import { createSandbox } from 'sinon';
 
 import type { Transaction } from '../../../../src/relay/lib/model';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { defaultDetailedContractResultByHash } from '../../helpers';
 import { DEFAULT_LOGS_3 } from './eth-config';
-import { generateEthTestEnv } from './eth-helpers';
 
 use(chaiAsPromised);
 

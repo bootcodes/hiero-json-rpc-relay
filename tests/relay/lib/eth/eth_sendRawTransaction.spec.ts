@@ -39,6 +39,7 @@ import { HbarLimitService } from '../../../../src/relay/lib/services/hbarLimitSe
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import RelayAssertions from '../../assertions';
 import { signTransaction } from '../../helpers';
 import {
@@ -48,7 +49,7 @@ import {
   MAX_GAS_LIMIT_HEX,
   NO_TRANSACTIONS,
 } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
+import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

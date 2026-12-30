@@ -13,6 +13,7 @@ import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { assertExists } from '../../../helpers/typeAssertions';
 import {
   contractHash3,
@@ -37,7 +38,7 @@ import {
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
+import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 
