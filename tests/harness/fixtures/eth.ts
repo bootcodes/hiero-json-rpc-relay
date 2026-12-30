@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { ConfigService } from '../../../src/config-service/services';
 import { nanOrNumberTo0x, numberTo0x } from '../../../src/relay/formatters';
 import constants from '../../../src/relay/lib/constants';
 import type { AuthorizationListEntry } from '../../../src/relay/lib/model';
@@ -55,7 +54,6 @@ export const BLOCK_TRANSACTION_COUNT = 77;
 export const GAS_USED_1 = 200000;
 export const GAS_USED_2 = 800000;
 export const GAS_LIMIT = 1_000_000;
-export const GAS_USED_RATIO = 0.5;
 export const BLOCK_NUMBER = 3;
 export const BLOCK_NUMBER_2 = 4;
 export const BLOCK_NUMBER_3 = 5;
@@ -63,15 +61,12 @@ export const BLOCK_NUMBER_WITH_SYN_TXN = 62970125;
 export const BLOCK_TIMESTAMP = '1651560386';
 export const BLOCK_HASH_TRIMMED = '0x3c08bbbee74d287b1dcd3f0ca6d1d2cb92c90883c4acf9747de9f3f3162ad25b';
 export const BLOCK_HASH = `${BLOCK_HASH_TRIMMED}999fc7e86699f60f2a3fb3ed9a646c6b`;
-export const BLOCK_HASH_2 = `${BLOCK_HASH_TRIMMED}999fc7e86699f60f2a3fb3ed9a646c6c`;
 export const BLOCK_HASH_3 = `${BLOCK_HASH_TRIMMED}999fc7e86699f60f2a3fb3ed9a646c6d`;
 export const RECEIVER_ADDRESS = '0x5b98Ce3a4D1e1AC55F15Da174D5CeFcc5b8FB994';
 export const WRONG_CONTRACT_ADDRESS = '0x00000000000000000000000000000000055e';
 export const LATEST_BLOCK_QUERY = 'blocks?limit=1&order=desc';
 export const CONTRACT_QUERY =
   'contracts/results?timestamp=gte:1713966020.010306294&timestamp=lte:1713966021.974483904&limit=100&order=asc&hbar=false';
-export const LOG_QUERY =
-  'contracts/results/logs?timestamp=gte:1713966020.010306294&timestamp=lte:1713966021.974483904&limit=100&order=asc';
 
 export const DEFAULT_BLOCK: MirrorNodeBlockFixture = {
   count: BLOCK_TRANSACTION_COUNT,
@@ -166,7 +161,6 @@ export const CONTRACT_RESULT_MOCK: MirrorNodeContractResultDetails = {
 };
 
 export const CONTRACT_CALL_DATA = '0xef641f44';
-export const ETH_FEE_HISTORY_VALUE = ConfigService.get('ETH_FEE_HISTORY_FIXED');
 export const BLOCK_HASH_PREV_TRIMMED = '0xf7d6481f659c866c35391ee230c374f163642ebf13a5e604e04a95a9ca48a298';
 export const BLOCK_NUMBER_HEX = `0x${BLOCK_NUMBER.toString(16)}`;
 export const MAX_GAS_LIMIT = 250000;
@@ -185,7 +179,6 @@ export const CONTRACT_HASH_2 = '0x4a563af33c4871b51a8b108aa2fe1dd5280a30dfb72361
 export const CONTRACT_HASH_3 = '0x4a563af33c4871b51a8b108aa2fe1dd5280a30dfb7236170ae5e5e7957eb6394';
 export const CONTRACT_ADDRESS_1 = '0x000000000000000000000000000000000000055f';
 export const CONTRACT_ADDRESS_2 = '0x000000000000000000000000000000000000055e';
-export const CONTRACT_ADDRESS_3 = '0x000000000000000000000000000000000000255c';
 export const HTS_TOKEN_ADDRESS = '0x0000000000000000000000000000000002dca431';
 export const HSS_SCHEDULE_ADDRESS = '0x0000000000000000000000000000000002dca432';
 export const ACCOUNT_ADDRESS_1 = '0x13212A14deaf2775a5b3bEcC857806D5c719d3f2';
@@ -203,8 +196,6 @@ export const DEFAULT_HSS_SCHEDULE = {
   transaction_body: '',
   wait_for_expiry: false,
 };
-export const DEPLOYED_BYTECODE =
-  '0x608060405234801561001057600080fd5b5060405161078938038061078983398181016040528101906100329190';
 export const MIRROR_NODE_DEPLOYED_BYTECODE =
   '0x608060405234801561001057600080fd5b5060405161078938038061078983398181016040528101906100321234';
 export const EXAMPLE_CONTRACT_BYTECODE =
@@ -617,34 +608,6 @@ export const DEFAULT_LOGS: Pick<MirrorNodeLogsPageFixture, 'logs'> = {
 export const DEFAULT_ETH_GET_BLOCK_BY_LOGS: Pick<MirrorNodeLogsPageFixture, 'logs'> = {
   logs: [DEFAULT_LOGS.logs[0], DEFAULT_LOGS.logs[1]],
 };
-
-export const BLOCK_BY_HASH_FROM_RELAY = {
-  timestamp: '0x652dbbb7',
-  difficulty: '0x0',
-  extraData: '0x',
-  gasLimit: '0xe4e1c0',
-  baseFeePerGas: '0x1a3185c5000',
-  gasUsed: '0x0',
-  logsBloom:
-    '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-  miner: '0x0000000000000000000000000000000000000000',
-  mixHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
-  nonce: '0x0000000000000000',
-  receiptsRoot: '0x0000000000000000000000000000000000000000000000000000000000000000',
-  sha3Uncles: '0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347',
-  size: '0x340',
-  stateRoot: '0x0000000000000000000000000000000000000000000000000000000000000000',
-  totalDifficulty: '0x0',
-  transactions: [],
-  transactionsRoot: constants.DEFAULT_ROOT_HASH,
-  uncles: [],
-  withdrawals: [],
-  withdrawalsRoot: '0x0',
-  number: '0x341890',
-  hash: '0x360cda6a0760c9adb0e41268edbeb6a0cb3bdaff8f1e68f6ffbd22c9c050d8af',
-  parentHash: '0xf44fd739068dde2db83c114998f8218b6c9d49200642c40046b16e8f83dfdcd6',
-};
-export const CONTRACT_EVM_ADDRESS = '0xd8db0b1dbf8ba6721ef5256ad5fe07d72d1d04b9';
 export const DEFAULT_TX_HASH = '0x4a563af33c4871b51a8b108aa2fe1dd5280a30dfb7236170ae5e5e7957eb6392';
 const DEFAULT_TRANSACTION_VALUE = nanOrNumberTo0x(defaultDetailedContractResultByHash.amount);
 export const DEFAULT_TRANSACTION: ExpectedTransaction = {
@@ -762,7 +725,6 @@ export const BLOCKS_LIMIT_ORDER_URL = 'blocks?limit=1&order=desc';
 export const CONTRACTS_RESULTS_NEXT_URL = `contracts/results?timestamp=lte:${DEFAULT_BLOCK.timestamp.to}&timestamp=gte:${DEFAULT_BLOCK.timestamp.from}&limit=100&order=asc&hbar=false`; // just flip the timestamp parameters for simplicity
 export const ACCOUNT_WITHOUT_TRANSACTIONS = `accounts/${LONG_ZERO_ADDRESS}?transactions=false`;
 export const contractByEvmAddress = (evmAddress: string): string => `contracts/${evmAddress}`;
-export const CONTRACTS_RESULTS_BLOCK_NUMBER_URL = `contracts/results?block.number=${DEFAULT_BLOCK.number}&limit=100&order=asc&hbar=false`;
 export const CONTRACT_RESULTS_LOGS_WITH_FILTER_URL_2 = `contracts/results/logs?timestamp=lte:${DEFAULT_BLOCK.timestamp.to}&timestamp=gte:${DEFAULT_BLOCK.timestamp.from}&limit=100&order=asc`;
 
 export const MOCK_ACCOUNT_WITHOUT_TRANSACTIONS: IAccountInfo = {

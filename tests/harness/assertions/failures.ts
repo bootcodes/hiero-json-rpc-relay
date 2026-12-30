@@ -2,18 +2,9 @@
 
 import { expect } from 'chai';
 
-import { type Eth, type JsonRpcError } from '../../../src/relay';
+import { type Eth } from '../../../src/relay';
 import { type ContractService } from '../../../src/relay/lib/services/ethService/contractService/ContractService';
 import { type IContractCallRequest, type IGetLogsParams, type RequestDetails } from '../../../src/relay/lib/types';
-
-export const expectUnsupportedMethod = (result: JsonRpcError): void => {
-  expect(result).to.have.property('code');
-  expect(result.code).to.be.equal(-32601);
-  expect(result).to.have.property('name');
-  expect(result.name).to.be.equal('Method not found');
-  expect(result).to.have.property('message');
-  expect(result.message).to.be.equal('Unsupported JSON-RPC method');
-};
 
 export const expectedError = (): void => {
   expect(true).to.eq(false);
