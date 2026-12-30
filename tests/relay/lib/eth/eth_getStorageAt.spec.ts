@@ -13,8 +13,9 @@ import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICach
 import constants from '../../../../src/relay/lib/constants';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
-import { defaultDetailedContractResults, overrideEnvsInMochaDescribe } from '../../helpers';
+import { defaultDetailedContractResults } from '../../helpers';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,

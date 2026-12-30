@@ -16,7 +16,7 @@ import { createLogsCallLimits } from '../../../src/relay/lib/services/ethService
 import { type MirrorNodeContractLog, RequestDetails } from '../../../src/relay/lib/types';
 import { isRequestAbortedError, requestAbortReason } from '../../../src/relay/lib/utils/requestAbort';
 import { estimateLogsResponseSize } from '../../../src/relay/lib/utils/responseSizeBudget';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

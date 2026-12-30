@@ -11,7 +11,7 @@ import {
   HTTP_BATCH_ADDRESS_METHODS,
   WS_BATCH_ADDRESS_METHODS,
 } from '../../../../src/relay/lib/utils/addressLimit';
-import { withOverriddenEnvsInMochaTest } from '../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 describe('addressLimit', () => {
   describe('countAddresses', () => {

@@ -10,7 +10,7 @@ import ConnectionLimiter from '../../../src/ws-server/metrics/connectionLimiter'
 import { type PollerService } from '../../../src/ws-server/service/pollerService';
 import { SubscriptionService } from '../../../src/ws-server/service/subscriptionService';
 import type { RelayWebSocket } from '../../../src/ws-server/types';
-import { overrideEnvsInMochaDescribe } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 
 const logger = pino({ level: 'trace' });
 const register = new Registry();

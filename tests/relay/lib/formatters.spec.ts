@@ -29,7 +29,7 @@ import {
   weibarToTinyBar,
 } from '../../../src/relay/formatters';
 import constants from '../../../src/relay/lib/constants';
-import { overrideEnvsInMochaDescribe } from '../helpers';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 
 describe('Formatters', () => {
   describe('hashNumber', () => {

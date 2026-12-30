@@ -18,7 +18,8 @@ import { type IDetailedHbarSpendingPlan } from '../../../../../src/relay/lib/db/
 import { type IHbarSpendingRecord } from '../../../../../src/relay/lib/db/types/hbarLimiter/hbarSpendingRecord';
 import { SubscriptionTier } from '../../../../../src/relay/lib/db/types/hbarLimiter/subscriptionTier';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../../helpers';
 
 chai.use(chaiAsPromised);
 

@@ -17,7 +17,7 @@ import { CacheClientFactory } from '../../../src/relay/lib/factories/cacheClient
 import HAPIService from '../../../src/relay/lib/services/hapiService/hapiService';
 import { HbarLimitService } from '../../../src/relay/lib/services/hbarLimitService';
 import { RequestDetails } from '../../../src/relay/lib/types';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 const registry = new Registry();
 const logger = pino({ level: 'silent' });

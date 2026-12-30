@@ -24,6 +24,7 @@ import {
   validateParams,
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
 import {
   defaultCallData,
@@ -33,8 +34,6 @@ import {
   ethCallFailing,
   MIRROR_NODE_BLACKLISTED_ADDRESS,
   mockData,
-  overrideEnvsInMochaDescribe,
-  withOverriddenEnvsInMochaTest,
 } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,

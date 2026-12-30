@@ -19,7 +19,7 @@ import { WorkersPool } from '../../../src/relay/lib/services/workersService/Work
 import { type MirrorNodeContractLog, RequestDetails } from '../../../src/relay/lib/types';
 import { GetLogsMemoryBudget, type GetLogsMemoryShare } from '../../../src/relay/lib/utils/getLogsMemoryBudget';
 import { estimateLogsResponseSize, ResponseSizeBudget } from '../../../src/relay/lib/utils/responseSizeBudget';
-import { withOverriddenEnvsInMochaTest } from '../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

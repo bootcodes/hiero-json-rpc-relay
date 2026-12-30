@@ -19,7 +19,7 @@ import { ethers } from 'ethers';
 
 import { ConfigService } from '../../../src/config-service/services';
 import constants, { TracerType } from '../../../src/relay/lib/constants';
-import { withOverriddenEnvsInMochaTest } from '../../relay/helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 import type MirrorClient from '../clients/mirrorClient';
 import type RelayClient from '../clients/relayClient';
 import EquivalenceContractJson from '../contracts/EquivalenceContract.json';

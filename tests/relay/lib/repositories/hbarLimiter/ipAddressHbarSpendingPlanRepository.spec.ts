@@ -14,7 +14,8 @@ import { IPAddressHbarSpendingPlanRepository } from '../../../../../src/relay/li
 import { IPAddressHbarSpendingPlanNotFoundError } from '../../../../../src/relay/lib/db/types/hbarLimiter/errors';
 import { type IIPAddressHbarSpendingPlan } from '../../../../../src/relay/lib/db/types/hbarLimiter/ipAddressHbarSpendingPlan';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../../helpers';
 
 chai.use(chaiAsPromised);
 

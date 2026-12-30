@@ -6,8 +6,8 @@ import sinon from 'sinon';
 
 import { LocalLockStrategy, type LockState } from '../../../../../src/relay/lib/services/lockService/LocalLockStrategy';
 import { type LockMetricsService } from '../../../../../src/relay/lib/services/lockService/LockMetricsService';
+import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 import { assertExists } from '../../../../helpers/typeAssertions';
-import { withOverriddenEnvsInMochaTest } from '../../../helpers';
 
 interface LocalLockStrategyInternals {
   doRelease(state: LockState): Promise<void>;

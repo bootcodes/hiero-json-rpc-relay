@@ -5,7 +5,7 @@ import type { IncomingMessage } from 'http';
 import Koa from 'koa';
 
 import { applyCorsMiddleware, resolveAllowedOrigin, verifyWsOrigin } from '../../../src/server/utils/corsUtils';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 describe('corsUtils', () => {
   describe('resolveAllowedOrigin', () => {

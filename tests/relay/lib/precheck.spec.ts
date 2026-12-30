@@ -13,15 +13,8 @@ import { JsonRpcError, predefined } from '../../../src/relay';
 import { MirrorNodeClient } from '../../../src/relay/lib/clients';
 import constants from '../../../src/relay/lib/constants';
 import { Precheck } from '../../../src/relay/lib/precheck';
-import {
-  blobVersionedHash,
-  contractAddress1,
-  expectedError,
-  mockData,
-  overrideEnvsInMochaDescribe,
-  signTransaction,
-  withOverriddenEnvsInMochaTest,
-} from '../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { blobVersionedHash, contractAddress1, expectedError, mockData, signTransaction } from '../helpers';
 import { ONE_TINYBAR_IN_WEI_HEX } from './eth/eth-config';
 
 const registry = new Registry();

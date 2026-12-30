@@ -10,7 +10,7 @@ import {
   type VersionGasLimit,
 } from '../../../../src/relay/lib/config/blockGasLimit';
 import constants from '../../../../src/relay/lib/constants';
-import { withOverriddenEnvsInMochaTest } from '../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 const TEST_CONFIG_FULL: ReadonlyArray<VersionGasLimit> = [
   { version: '1.1.0', gasLimit: 350_000_000 },

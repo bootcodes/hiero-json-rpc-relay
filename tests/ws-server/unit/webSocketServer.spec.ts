@@ -16,7 +16,7 @@ import * as jsonRpcController from '../../../src/ws-server/controllers/jsonRpcCo
 import wsMetricRegistry from '../../../src/ws-server/metrics/wsMetricRegistry';
 import * as utils from '../../../src/ws-server/utils/utils';
 import * as webSocketServer from '../../../src/ws-server/webSocketServer';
-import { overrideEnvsInMochaDescribe } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 
 async function httpGet(server: http.Server, path: string): Promise<{ status: number; text: string }> {
   return new Promise((resolve, reject) => {

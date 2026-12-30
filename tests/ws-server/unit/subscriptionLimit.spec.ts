@@ -19,7 +19,7 @@ import { type PollerService } from '../../../src/ws-server/service/pollerService
 import { SubscriptionService } from '../../../src/ws-server/service/subscriptionService';
 import { type WsContext } from '../../../src/ws-server/types';
 import { WS_CONSTANTS } from '../../../src/ws-server/utils/constants';
-import { overrideEnvsInMochaDescribe } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 
 const logger = pino({ level: 'silent' });
 

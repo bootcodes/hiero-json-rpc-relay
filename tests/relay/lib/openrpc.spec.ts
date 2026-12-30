@@ -36,6 +36,7 @@ import { LockService } from '../../../src/relay/lib/services/lockService/LockSer
 import { TxPoolImpl } from '../../../src/relay/lib/txpool';
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { Web3Impl } from '../../../src/relay/lib/web3';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 import {
   blockHash,
   blockNumber,
@@ -62,7 +63,6 @@ import {
   defaultNetworkFees,
   defaultTxHash,
   mockWorkersPool,
-  overrideEnvsInMochaDescribe,
   signedTransactionHash,
 } from '../helpers';
 import { CONTRACT_RESULT_MOCK, NOT_FOUND_RES } from './eth/eth-config';

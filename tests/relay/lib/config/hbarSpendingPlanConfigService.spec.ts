@@ -27,13 +27,8 @@ import { type IDetailedHbarSpendingPlan } from '../../../../src/relay/lib/db/typ
 import { SubscriptionTier } from '../../../../src/relay/lib/db/types/hbarLimiter/subscriptionTier';
 import { CacheClientFactory } from '../../../../src/relay/lib/factories/cacheClientFactory';
 import { type SpendingPlanConfig } from '../../../../src/relay/lib/types/spendingPlanConfig';
-import {
-  overrideEnvsInMochaDescribe,
-  toHex,
-  useInMemoryRedisServer,
-  verifyResult,
-  withOverriddenEnvsInMochaTest,
-} from '../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { toHex, useInMemoryRedisServer, verifyResult } from '../../helpers';
 
 chai.use(chaiAsPromised);
 

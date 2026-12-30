@@ -26,11 +26,8 @@ import {
   type IExecuteTransactionEventPayload,
   RequestDetails,
 } from '../../../../../src/relay/lib/types';
-import {
-  calculateTxRecordChargeAmount,
-  overrideEnvsInMochaDescribe,
-  withOverriddenEnvsInMochaTest,
-} from '../../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
+import { calculateTxRecordChargeAmount } from '../../../helpers';
 
 const registry = new Registry();
 const logger = pino({ level: 'silent' });

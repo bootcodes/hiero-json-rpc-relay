@@ -12,7 +12,8 @@ import { type TransactionService } from '../../../../src/relay/lib/services/ethS
 import { RedisPendingTransactionStorage } from '../../../../src/relay/lib/services/transactionPoolService/RedisPendingTransactionStorage';
 import { TransactionPoolService } from '../../../../src/relay/lib/services/transactionPoolService/transactionPoolService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../helpers';
 import { DEFAULT_LOGS_3 } from './eth-config';
 import { generateEthTestEnv } from './eth-helpers';
 

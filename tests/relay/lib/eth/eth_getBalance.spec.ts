@@ -13,7 +13,8 @@ import constants from '../../../../src/relay/lib/constants';
 import { type EthImpl } from '../../../../src/relay/lib/eth';
 import { type AccountService, type CommonService } from '../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { buildCryptoTransferTransaction, mockWorkersPool, overrideEnvsInMochaDescribe } from '../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { buildCryptoTransferTransaction, mockWorkersPool } from '../../helpers';
 import {
   BLOCK_TIMESTAMP,
   BLOCK_ZERO,

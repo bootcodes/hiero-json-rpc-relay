@@ -12,8 +12,9 @@ import {
   LockMetricsService as LockMetricsServiceClass,
 } from '../../../../../src/relay/lib/services/lockService/LockMetricsService';
 import { RedisLockStrategy } from '../../../../../src/relay/lib/services/lockService/RedisLockStrategy';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 import { assertExists } from '../../../../helpers/typeAssertions';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer } from '../../../helpers';
+import { useInMemoryRedisServer } from '../../../helpers';
 
 use(chaiAsPromised);
 

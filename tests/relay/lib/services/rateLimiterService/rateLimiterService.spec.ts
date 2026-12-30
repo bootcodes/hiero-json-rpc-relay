@@ -11,7 +11,7 @@ import { IPRateLimiterService } from '../../../../../src/relay/lib/services/rate
 import { RedisRateLimitStore } from '../../../../../src/relay/lib/services/rateLimiterService/RedisRateLimitStore';
 import { RateLimitKey, type RateLimitStore } from '../../../../../src/relay/lib/types/rateLimiter';
 import { type RequestDetails } from '../../../../../src/relay/lib/types/RequestDetails';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 
 describe('IPRateLimiterService Test Suite', function () {
   this.timeout(10000);

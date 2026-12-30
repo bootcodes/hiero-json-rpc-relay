@@ -28,7 +28,7 @@ import { SubscriptionTier } from '../../../../../src/relay/lib/db/types/hbarLimi
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
 import { HbarLimitService } from '../../../../../src/relay/lib/services/hbarLimitService';
 import { RequestDetails } from '../../../../../src/relay/lib/types';
-import { withOverriddenEnvsInMochaTest } from '../../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

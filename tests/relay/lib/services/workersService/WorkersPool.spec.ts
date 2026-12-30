@@ -9,7 +9,7 @@ import { type MirrorNodeClient } from '../../../../../src/relay/lib/clients/mirr
 import { resetWorkerContext } from '../../../../../src/relay/lib/services/workersService/workerContext';
 import { WorkersPool } from '../../../../../src/relay/lib/services/workersService/WorkersPool';
 import { type RequestDetails } from '../../../../../src/relay/lib/types';
-import { overrideEnvsInMochaDescribe } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 
 /** Minimal Piscina-shaped stub sufficient to exercise WorkersPool.run() without spawning threads. */
 interface PiscinaStub {

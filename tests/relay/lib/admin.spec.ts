@@ -6,7 +6,8 @@ import { Registry } from 'prom-client';
 import sinon from 'sinon';
 
 import { Relay } from '../../../src/relay/lib/relay';
-import { asRelayInternals, withOverriddenEnvsInMochaTest } from '../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { asRelayInternals } from '../helpers';
 
 const logger = pino({ level: 'silent' });
 let relay: Relay;

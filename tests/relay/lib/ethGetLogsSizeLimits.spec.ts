@@ -21,7 +21,7 @@ import {
 import { type IWorkerContext } from '../../../src/relay/lib/services/workersService/workerContext';
 import { type MirrorNodeContractLog, RequestDetails } from '../../../src/relay/lib/types';
 import { estimateLogsResponseSize, ResponseSizeBudget } from '../../../src/relay/lib/utils/responseSizeBudget';
-import { withOverriddenEnvsInMochaTest } from '../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

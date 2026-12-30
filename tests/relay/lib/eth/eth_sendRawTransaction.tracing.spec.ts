@@ -11,7 +11,8 @@ import { predefined } from '../../../../src/relay';
 import { SDKClientError } from '../../../../src/relay/lib/errors/SDKClientError';
 import { type LockAcquisitionResult, RequestDetails } from '../../../../src/relay/lib/types';
 import { isRequestAbortedError, requestAbortReason } from '../../../../src/relay/lib/utils/requestAbort';
-import { signTransaction, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { signTransaction } from '../../helpers';
 import { generateEthTestEnv } from './eth-helpers';
 
 chai.use(chaiAsPromised);

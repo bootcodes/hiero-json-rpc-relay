@@ -33,12 +33,8 @@ import {
   validateParams,
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
-import {
-  MIRROR_NODE_BLACKLISTED_ADDRESS,
-  mockData,
-  overrideEnvsInMochaDescribe,
-  withOverriddenEnvsInMochaTest,
-} from '../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { MIRROR_NODE_BLACKLISTED_ADDRESS, mockData } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,
   DEFAULT_NETWORK_FEES,

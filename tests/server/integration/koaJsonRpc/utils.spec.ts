@@ -7,7 +7,7 @@ import sinon from 'sinon';
 
 import constants from '../../../../src/relay/lib/constants';
 import * as utils from '../../../../src/server/koaJsonRpc/lib/utils';
-import { withOverriddenEnvsInMochaTest } from '../../../relay/helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 describe('utils.ts', () => {
   describe('setServerTimeout', () => {

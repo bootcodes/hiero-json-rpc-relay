@@ -12,6 +12,7 @@ import { type EthImpl } from '../../../../src/relay/lib/eth';
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { assertExists } from '../../../helpers/typeAssertions';
 import {
   contractHash3,
@@ -19,7 +20,6 @@ import {
   defaultContractResultsOnlyHash2,
   defaultLogs1,
   mockWorkersPool,
-  withOverriddenEnvsInMochaTest,
 } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,

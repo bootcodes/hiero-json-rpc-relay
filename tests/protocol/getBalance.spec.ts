@@ -7,7 +7,7 @@ import { ethers } from 'ethers';
 import { ConfigService } from '../../src/config-service/services';
 import { numberTo0x } from '../../src/relay/formatters';
 import relayConstants from '../../src/relay/lib/constants';
-import { overrideEnvsInMochaDescribe } from '../relay/helpers';
+import { overrideEnvsInMochaDescribe } from '../harness/env/overrideEnvs';
 import type MirrorClient from '../server/clients/mirrorClient';
 import type RelayClient from '../server/clients/relayClient';
 import parentContractJson from '../server/contracts/Parent.json';

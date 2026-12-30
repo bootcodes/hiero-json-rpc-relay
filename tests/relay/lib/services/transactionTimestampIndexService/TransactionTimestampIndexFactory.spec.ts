@@ -11,7 +11,7 @@ import {
   DisabledTransactionTimestampIndex,
   TransactionTimestampIndexFactory,
 } from '../../../../../src/relay/lib/services/transactionTimestampIndexService/TransactionTimestampIndexFactory';
-import { overrideEnvsInMochaDescribe } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

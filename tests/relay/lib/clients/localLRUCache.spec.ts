@@ -6,7 +6,7 @@ import { Registry } from 'prom-client';
 import sinon from 'sinon';
 
 import { LocalLRUCache } from '../../../../src/relay/lib/clients';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

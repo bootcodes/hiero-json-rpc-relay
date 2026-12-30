@@ -35,7 +35,7 @@ import {
   requestAbortReason,
   throwIfRequestAborted,
 } from '../../../src/relay/lib/utils/requestAbort';
-import { overrideEnvsInMochaDescribe } from '../helpers';
+import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

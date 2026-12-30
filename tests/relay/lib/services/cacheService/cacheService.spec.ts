@@ -10,7 +10,8 @@ import type { ICacheClient } from '../../../../../src/relay/lib/clients/cache/IC
 import { LocalLRUCache } from '../../../../../src/relay/lib/clients/cache/localLRUCache';
 import { RedisClientManager } from '../../../../../src/relay/lib/clients/redisClientManager';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../../helpers';
 
 chai.use(chaiAsPromised);
 

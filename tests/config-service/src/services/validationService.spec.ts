@@ -7,7 +7,7 @@ import type { ConfigKey, ConfigProperty, ConfigValue } from '../../../../src/con
 import { GlobalConfig } from '../../../../src/config-service/services/globalConfig';
 import { ValidationService } from '../../../../src/config-service/services/validationService';
 import { UNKNOWN_METHOD_LABELS_CEILING } from '../../../../src/metrics/methodMetricLabel';
-import { overrideEnvsInMochaDescribe } from '../../../relay/helpers';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

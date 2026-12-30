@@ -8,7 +8,7 @@ import * as sinon from 'sinon';
 
 import { TransactionPoolService } from '../../../../../src/relay/lib/services/transactionPoolService/transactionPoolService';
 import { type PendingTransactionStorage } from '../../../../../src/relay/lib/types/transactionPool';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 
 describe('TransactionPoolService Test Suite', function () {
   overrideEnvsInMochaDescribe({

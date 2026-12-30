@@ -11,7 +11,7 @@ import { predefined } from '../../../src/relay';
 import { AdminImpl } from '../../../src/relay/lib/admin';
 import { type ICacheClient } from '../../../src/relay/lib/clients/cache/ICacheClient';
 import { TransactionTracingService, TransactionTracingStorageFactory } from '../../../src/relay/lib/services';
-import { withOverriddenEnvsInMochaTest } from '../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 const logger = pino({ level: 'silent' });
 

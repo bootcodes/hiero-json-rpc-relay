@@ -16,6 +16,7 @@ import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cache
 import { type Log } from '../../../../../src/relay/lib/model';
 import { CommonService, FilterService } from '../../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../../src/relay/lib/types';
+import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../../assertions';
 import {
   defaultBlock,
@@ -24,7 +25,6 @@ import {
   defaultLogTopics,
   mockWorkersPool,
   toHex,
-  withOverriddenEnvsInMochaTest,
 } from '../../../helpers';
 
 const logger = pino({ level: 'silent' });

@@ -16,8 +16,9 @@ import { type AccountService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { type TransactionPoolService } from '../../../../src/relay/lib/types/transactionPool';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
-import { defaultDetailedContractResults, mockData, overrideEnvsInMochaDescribe } from '../../helpers';
+import { defaultDetailedContractResults, mockData } from '../../helpers';
 import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from './eth-config';
 import { asSdkClientProvider, generateEthTestEnv } from './eth-helpers';
 

@@ -13,7 +13,7 @@ import {
   getWorkerContext,
   resetWorkerContext,
 } from '../../../../../src/relay/lib/services/workersService/workerContext';
-import { overrideEnvsInMochaDescribe } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 
 describe('WorkerContext Test Suite', () => {
   describe('createWorkerContext', () => {

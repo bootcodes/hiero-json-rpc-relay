@@ -10,7 +10,7 @@ import type { ICacheClient } from '../../../src/relay/lib/clients/cache/ICacheCl
 import { RedisCache } from '../../../src/relay/lib/clients/cache/redisCache';
 import { RedisClientManager } from '../../../src/relay/lib/clients/redisClientManager';
 import { CacheClientFactory } from '../../../src/relay/lib/factories/cacheClientFactory';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 const DATA_LABEL_PREFIX = 'acceptance-test-';
 const DATA = {

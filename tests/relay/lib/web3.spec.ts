@@ -6,7 +6,8 @@ import sinon from 'sinon';
 import { ConfigService } from '../../../src/config-service/services';
 import { Relay } from '../../../src/relay';
 import { Web3Impl } from '../../../src/relay/lib/web3';
-import { asRelayInternals, withOverriddenEnvsInMochaTest } from '../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { asRelayInternals } from '../helpers';
 
 const web3Impl = new Web3Impl();
 

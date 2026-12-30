@@ -56,13 +56,8 @@ import type {
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { Utils } from '../../../src/relay/utils';
 import { ConfigServiceTestHelper } from '../../config-service/configServiceTestHelper';
-import {
-  calculateTxRecordChargeAmount,
-  overrideEnvsInMochaDescribe,
-  random20BytesAddress,
-  signTransaction,
-  withOverriddenEnvsInMochaTest,
-} from '../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { calculateTxRecordChargeAmount, random20BytesAddress, signTransaction } from '../helpers';
 import { transactionBuffer } from './fixtures/transactionBufferFixture';
 
 const registry = new Registry();

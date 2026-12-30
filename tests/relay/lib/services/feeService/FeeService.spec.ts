@@ -12,7 +12,7 @@ import constants from '../../../../../src/relay/lib/constants';
 import { type ICommonService } from '../../../../../src/relay/lib/services';
 import { FeeService } from '../../../../../src/relay/lib/services/ethService/feeService/FeeService';
 import { type IFeeHistory, type MirrorNodeBlock, RequestDetails } from '../../../../../src/relay/lib/types';
-import { withOverriddenEnvsInMochaTest } from '../../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 
 interface FeeServiceInternals {
   getFeeHistoryDataFromBlock(

@@ -38,8 +38,9 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { HbarLimitService } from '../../../../src/relay/lib/services/hbarLimitService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { Utils } from '../../../../src/relay/utils';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
-import { overrideEnvsInMochaDescribe, signTransaction, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { signTransaction } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,
   CONTRACT_RESPONSE_MOCK,

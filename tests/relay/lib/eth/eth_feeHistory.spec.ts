@@ -7,7 +7,7 @@ import { predefined } from '../../../../src/relay';
 import { numberTo0x } from '../../../../src/relay/formatters';
 import constants from '../../../../src/relay/lib/constants';
 import { type IFeeHistory, RequestDetails } from '../../../../src/relay/lib/types';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import {
   BASE_FEE_PER_GAS_HEX,
   BLOCK_NUMBER_2,

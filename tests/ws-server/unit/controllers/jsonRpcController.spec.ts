@@ -18,7 +18,7 @@ import WsMetricRegistry from '../../../../src/ws-server/metrics/wsMetricRegistry
 import { SubscriptionService } from '../../../../src/ws-server/service/subscriptionService';
 import { type WsContext } from '../../../../src/ws-server/types';
 import { WS_CONSTANTS } from '../../../../src/ws-server/utils/constants';
-import { withOverriddenEnvsInMochaTest } from '../../../../tests/relay/helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 interface MockLogger {
   debug: sinon.SinonStub;

@@ -10,8 +10,9 @@ import constants from '../../../../src/relay/lib/constants';
 import { type Block } from '../../../../src/relay/lib/model';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { requestAbortReason } from '../../../../src/relay/lib/utils/requestAbort';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
-import { defaultErrorMessageHex, withOverriddenEnvsInMochaTest } from '../../helpers';
+import { defaultErrorMessageHex } from '../../helpers';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,

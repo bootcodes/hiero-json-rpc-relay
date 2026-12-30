@@ -13,7 +13,7 @@ import { predefined } from '../../../src/relay/lib/errors/JsonRpcError';
 import { Precheck } from '../../../src/relay/lib/precheck';
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { ConfigServiceTestHelper } from '../../config-service/configServiceTestHelper';
-import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 import type MirrorClient from '../clients/mirrorClient';
 import type RelayClient from '../clients/relayClient';
 // Assertions from local resources

@@ -27,7 +27,7 @@ import {
   RequestDetails,
 } from '../../../../../../src/relay/lib/types';
 import { ConcurrencyLimiter } from '../../../../../../src/relay/lib/utils/concurrencyLimiter';
-import { withOverriddenEnvsInMochaTest } from '../../../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../../../harness/env/overrideEnvs';
 
 interface PaymasterStatics {
   PAYMASTER_WHITELIST: string[];

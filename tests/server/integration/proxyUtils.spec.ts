@@ -8,7 +8,7 @@ import { pino } from 'pino';
 import sinon from 'sinon';
 
 import { applyProxyMiddleware, parseForwardedHeader } from '../../../src/server/utils/proxyUtils';
-import { withOverriddenEnvsInMochaTest } from '../../relay/helpers';
+import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 
 const logger = pino({ level: 'silent' });
 

@@ -8,6 +8,7 @@ import { MirrorNodeClientError, predefined } from '../../../../src/relay';
 import { ASCIIToHex, numberTo0x, prepend0x } from '../../../../src/relay/formatters';
 import { SDKClient } from '../../../../src/relay/lib/clients';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
@@ -15,7 +16,6 @@ import {
   defaultContractResults,
   defaultDetailedContractResults,
   mockWorkersPool,
-  withOverriddenEnvsInMochaTest,
 } from '../../helpers';
 import {
   ACCOUNT_WITHOUT_TRANSACTIONS,

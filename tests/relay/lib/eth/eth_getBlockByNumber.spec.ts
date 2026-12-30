@@ -16,6 +16,7 @@ import { type Block, type Transaction, type Transaction1559 } from '../../../../
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
@@ -23,7 +24,6 @@ import {
   defaultContractResults,
   defaultDetailedContractResults,
   mockWorkersPool,
-  withOverriddenEnvsInMochaTest,
 } from '../../helpers';
 import {
   BASE_FEE_PER_GAS_HEX,

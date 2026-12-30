@@ -8,7 +8,7 @@ import { JsonRpcError, predefined } from '../../../../src/relay';
 import constants from '../../../../src/relay/lib/constants';
 import { CommonService } from '../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { overrideEnvsInMochaDescribe } from '../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import {
   BLOCK_TS_AT_OR_AFTER_ACCOUNT,
   CONTRACT_ADDRESS_1,

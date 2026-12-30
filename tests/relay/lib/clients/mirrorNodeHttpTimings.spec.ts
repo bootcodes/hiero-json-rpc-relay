@@ -11,7 +11,7 @@ import { MirrorNodeClient } from '../../../../src/relay/lib/clients';
 import { attemptSocketOf, attemptTimingsOf } from '../../../../src/relay/lib/clients/mirrorNodeHttpTimings';
 import { CacheClientFactory } from '../../../../src/relay/lib/factories/cacheClientFactory';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { withOverriddenEnvsInMochaTest } from '../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

@@ -6,7 +6,7 @@ import { pino } from 'pino';
 
 import { LocalTransactionTracingStorage } from '../../../../../src/relay/lib/services/transactionTracingService/LocalTransactionTracingStorage';
 import { type TransactionTraceRecord } from '../../../../../src/relay/lib/types/transactionTracing';
-import { overrideEnvsInMochaDescribe } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

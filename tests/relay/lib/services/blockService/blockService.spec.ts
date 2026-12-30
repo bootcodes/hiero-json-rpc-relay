@@ -15,7 +15,7 @@ import { TransactionTimestampIndexFactory } from '../../../../../src/relay/lib/s
 import { WorkersPool } from '../../../../../src/relay/lib/services/workersService/WorkersPool';
 import { RequestDetails } from '../../../../../src/relay/lib/types';
 import { type IGetBlockWorkerResponse } from '../../../../../src/relay/lib/types/IGetBlockWorkerResponse';
-import { overrideEnvsInMochaDescribe } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 

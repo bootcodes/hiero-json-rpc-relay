@@ -15,7 +15,8 @@ import { EvmAddressHbarSpendingPlanRepository } from '../../../../../src/relay/l
 import { EvmAddressHbarSpendingPlanNotFoundError } from '../../../../../src/relay/lib/db/types/hbarLimiter/errors';
 import { type IEvmAddressHbarSpendingPlan } from '../../../../../src/relay/lib/db/types/hbarLimiter/evmAddressHbarSpendingPlan';
 import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cacheClientFactory';
-import { overrideEnvsInMochaDescribe, useInMemoryRedisServer } from '../../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../../harness/env/overrideEnvs';
+import { useInMemoryRedisServer } from '../../../helpers';
 
 chai.use(chaiAsPromised);
 

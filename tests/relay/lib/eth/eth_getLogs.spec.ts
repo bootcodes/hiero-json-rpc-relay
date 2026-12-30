@@ -13,6 +13,7 @@ import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICach
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type IGetLogsParams, RequestDetails } from '../../../../src/relay/lib/types';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
@@ -25,8 +26,6 @@ import {
   expectLogData3,
   expectLogData4,
   mockWorkersPool,
-  overrideEnvsInMochaDescribe,
-  withOverriddenEnvsInMochaTest,
 } from '../../helpers';
 import {
   BLOCK_HASH,

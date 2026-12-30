@@ -32,15 +32,8 @@ chai.use(chaiAsPromised);
 import { MeasurableCache } from '../../../src/relay/lib/clients/cache/measurableCache';
 import { REWARD_PERCENTILES_ERROR } from '../../../src/relay/lib/validators/constants';
 import { initializeServer } from '../../../src/server/server';
-import {
-  asRelayInternals,
-  contractAddress1,
-  contractAddress2,
-  contractHash1,
-  contractId1,
-  overrideEnvsInMochaDescribe,
-  withOverriddenEnvsInMochaTest,
-} from '../../relay/helpers';
+import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
+import { asRelayInternals, contractAddress1, contractAddress2, contractHash1, contractId1 } from '../../relay/helpers';
 import Assertions, { requestIdRegex } from '../helpers/assertions';
 import RelayCalls from '../helpers/constants';
 import { Utils } from '../helpers/utils';

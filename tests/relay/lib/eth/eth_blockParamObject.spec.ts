@@ -8,7 +8,8 @@ import { JsonRpcError } from '../../../../src/relay';
 import { RpcMethodDispatcher } from '../../../../src/relay/lib/dispatcher/rpcMethodDispatcher';
 import { registerRpcMethods } from '../../../../src/relay/lib/services/registryService/rpcMethodRegistryService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { mockWorkersPool, overrideEnvsInMochaDescribe } from '../../helpers';
+import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { mockWorkersPool } from '../../helpers';
 import { CONTRACT_ADDRESS_1, DEFAULT_CONTRACT, DEFAULT_NETWORK_FEES, MOCK_BALANCE_RES } from './eth-config';
 import { generateEthTestEnv } from './eth-helpers';
 

@@ -9,7 +9,7 @@ import { ConfigService } from '../../../../src/config-service/services';
 import { JsonRpcError } from '../../../../src/relay/lib/errors/JsonRpcError';
 import { TransactionTracingService, TransactionTracingStorageFactory } from '../../../../src/relay/lib/services';
 import { type ITransactionTracingStorage } from '../../../../src/relay/lib/types/transactionTracing';
-import { withOverriddenEnvsInMochaTest } from '../../helpers';
+import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 
 chai.use(chaiAsPromised);
 
