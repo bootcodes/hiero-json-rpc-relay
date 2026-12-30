@@ -2,6 +2,7 @@
 
 import { numberTo0x } from '../../../src/relay/formatters';
 import { defaultLogs1, defaultLogs2, defaultLogs3 } from './logs';
+import type { MirrorNodeContractResultDetailsFixture, MirrorNodeContractResultsPageFixture } from './types';
 import {
   blockHash,
   blockHash2,
@@ -46,7 +47,7 @@ export const defaultContractResults = {
       to: `${contractAddress1}`,
       block_gas_used: 400000,
       block_hash: `${blockHash}`,
-      block_number: `${blockNumber}`,
+      block_number: blockNumber,
       chain_id: '0x12a',
       failed_initcode: null,
       gas_price: '0x4a817c80',
@@ -79,7 +80,7 @@ export const defaultContractResults = {
       to: `${contractAddress2}`,
       block_gas_used: 400000,
       block_hash: `${blockHash}`,
-      block_number: `${blockNumber}`,
+      block_number: blockNumber,
       chain_id: '0x12a',
       failed_initcode: null,
       gas_price: '0x4a817c80',
@@ -98,7 +99,7 @@ export const defaultContractResults = {
   links: {
     next: null,
   },
-};
+} satisfies MirrorNodeContractResultsPageFixture;
 
 export const DEFAULT_CONTRACT_RESULTS_BASE_FEE_PER_GAS = numberTo0x(
   BigInt(defaultContractResults.results[0].gas_price),
@@ -124,7 +125,7 @@ export const defaultContractResultsOnlyHash2 = {
       to: `${contractAddress1}`,
       block_gas_used: 400000,
       block_hash: `${blockHash}`,
-      block_number: `${blockNumber}`,
+      block_number: blockNumber,
       chain_id: '0x12a',
       failed_initcode: null,
       gas_price: '0x4a817c80',
@@ -143,7 +144,7 @@ export const defaultContractResultsOnlyHash2 = {
   links: {
     next: null,
   },
-};
+} satisfies MirrorNodeContractResultsPageFixture;
 
 export const defaultDetailedContractResults = {
   access_list: [],
@@ -185,7 +186,7 @@ export const defaultDetailedContractResults = {
   transaction_index: 1,
   type: 2,
   v: 1,
-};
+} satisfies MirrorNodeContractResultDetailsFixture;
 
 export const defaultDetailedContractResults2 = {
   ...defaultDetailedContractResults,
@@ -196,7 +197,7 @@ export const defaultDetailedContractResults2 = {
     hash: contractHash2,
     logs: defaultLogs2,
   },
-};
+} satisfies MirrorNodeContractResultDetailsFixture;
 
 export const defaultDetailedContractResults3 = {
   ...defaultDetailedContractResults,
@@ -208,7 +209,7 @@ export const defaultDetailedContractResults3 = {
     contract_id: contractId2,
     logs: defaultLogs3,
   },
-};
+} satisfies MirrorNodeContractResultDetailsFixture;
 
 export const defaultDetailedContractResultByHash = {
   amount: 20000000000000000000,
@@ -261,4 +262,4 @@ export const defaultDetailedContractResultByHash = {
   type: 2,
   v: 1,
   nonce: 1,
-};
+} satisfies MirrorNodeContractResultDetailsFixture;

@@ -7,13 +7,10 @@ import type {
   IAccountBalance,
   IAccountInfo,
   IContractStatePage,
-  IMirrorNodeContract,
-  IMirrorNodeLinks,
   INetworkFees,
   MirrorNodeBlock,
   MirrorNodeBlocksPage,
   MirrorNodeContractLog,
-  MirrorNodeContractResult,
   MirrorNodeContractResultDetails,
   MirrorNodeContractResultsPage,
 } from '../../../src/relay/lib/types/mirrorNode';
@@ -22,33 +19,15 @@ import { toHex } from '../builders/primitives';
 import { defaultDetailedContractResultByHash } from './contractResults';
 import { defaultLogs1, defaultLogs2, defaultLogs3 } from './logs';
 import { mockData } from './mockData';
+import {
+  type MirrorNodeAuthorizationListEntryFixture,
+  type MirrorNodeBlockFixture,
+  type MirrorNodeContractFixture,
+  type MirrorNodeContractResultFixture,
+  type MirrorNodeErrorFixture,
+  type MirrorNodeLogsPageFixture,
+} from './types';
 import { defaultEvmAddress, LONG_ZERO_ADDRESS } from './values';
-
-// Mirror Node v0.167.1 OpenAPI marks these fields nullable, but the src types do not. The fixtures keep the
-// real nulls; drop these aliases once the src types are fixed against the Mirror Node contract suite.
-type MirrorNodeBlockFixture = Omit<MirrorNodeBlock, 'size'> & { size: number | null };
-type MirrorNodeContractFixture = Omit<IMirrorNodeContract, 'timestamp'> & {
-  timestamp?: { from: string; to: string | null };
-};
-type MirrorNodeContractResultFixture = Omit<MirrorNodeContractResult, 'nonce' | 'contract_id'> & {
-  nonce: number | null;
-  contract_id: string | null;
-};
-// Mirror Node returns authorization lists in snake_case with an integer nonce; src types them as the relay's
-// camelCase AuthorizationListEntry.
-type MirrorNodeAuthorizationListEntryFixture = {
-  address: string;
-  chain_id: string;
-  nonce: number;
-  r: string;
-  s: string;
-  y_parity: string;
-};
-// Mirror Node error body (OpenAPI `Error` schema); src has no type for it.
-type MirrorNodeErrorFixture = {
-  _status: { messages: { message: string; detail?: string | null; data?: string | null }[] };
-};
-type MirrorNodeLogsPageFixture = { logs: MirrorNodeContractLog[]; links: IMirrorNodeLinks };
 
 export const BLOCK_TRANSACTION_COUNT = 77;
 export const GAS_USED_1 = 200000;
@@ -813,8 +792,6 @@ export const EMPTY_RES: Pick<MirrorNodeContractResultsPage, 'results'> = {
 };
 export const DEFAULT_BLOCK_RECEIPTS_ROOT_HASH = '0x41542e0787e2d9004e4ef54714c7b0fbf800c0ca921fb7a06917eeda28c3abf5';
 //
-
-// SPDX-License-Identifier: Apache-2.0
 
 export function contractResultsByNumberByIndexURL(number: number, index: number): string {
   return `contracts/results?block.number=${number}&transaction.index=${index}&limit=100&order=asc&hbar=false`;

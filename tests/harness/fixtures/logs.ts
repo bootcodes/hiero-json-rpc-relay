@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import type { MirrorNodeContractLog } from '../../../src/relay/lib/types/mirrorNode';
 import {
   blockHash,
   blockHash2,
@@ -35,7 +36,7 @@ export const logBloom3 = '0x3333';
 
 export const logBloom4 = '0x4444';
 
-export const defaultLogs1 = [
+export const defaultLogs1: MirrorNodeContractLog[] = [
   {
     address: '0x0000000000000000000000000000000002131951',
     bloom: logBloom1,
@@ -43,7 +44,6 @@ export const defaultLogs1 = [
     data: '0x',
     index: 0,
     topics: defaultLogTopics,
-    root_contract_id: '0.0.34806097',
     timestamp: contractTimestamp1,
     block_hash: blockHash,
     block_number: blockNumber,
@@ -57,7 +57,6 @@ export const defaultLogs1 = [
     data: '0x',
     index: 1,
     topics: defaultLogTopics,
-    root_contract_id: '0.0.34806097',
     timestamp: contractTimestamp1,
     block_hash: blockHash,
     block_number: blockNumber,
@@ -66,7 +65,7 @@ export const defaultLogs1 = [
   },
 ];
 
-export const defaultLogs2 = [
+export const defaultLogs2: MirrorNodeContractLog[] = [
   {
     address: '0x0000000000000000000000000000000002131951',
     bloom: logBloom3,
@@ -74,7 +73,6 @@ export const defaultLogs2 = [
     data: '0x',
     index: 0,
     topics: [],
-    root_contract_id: '0.0.34806097',
     timestamp: contractTimestamp2,
     block_hash: blockHash2,
     block_number: blockNumber2,
@@ -83,7 +81,7 @@ export const defaultLogs2 = [
   },
 ];
 
-export const defaultLogs3 = [
+export const defaultLogs3: MirrorNodeContractLog[] = [
   {
     address: '0x0000000000000000000000000000000002131951',
     bloom: logBloom4,
@@ -91,7 +89,6 @@ export const defaultLogs3 = [
     data: '0x',
     index: 0,
     topics: [],
-    root_contract_id: '0.0.34806097',
     timestamp: contractTimestamp3,
     block_hash: blockHash3,
     block_number: blockNumber3,
@@ -102,6 +99,6 @@ export const defaultLogs3 = [
 
 export const defaultLogsList = defaultLogs1.concat(defaultLogs2).concat(defaultLogs3);
 
-export const defaultLogs = {
+export const defaultLogs: { logs: MirrorNodeContractLog[] } = {
   logs: defaultLogsList,
 };

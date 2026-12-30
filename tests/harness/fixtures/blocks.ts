@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import type { MirrorNodeBlockFixture } from './types';
 import { blockHash, blockNumber, blockTransactionCount, gasUsed1, gasUsed2 } from './values';
 
-export const defaultBlock = {
+export const defaultBlock: MirrorNodeBlockFixture = {
   count: blockTransactionCount,
   hapi_version: '0.27.0',
   hash: blockHash,

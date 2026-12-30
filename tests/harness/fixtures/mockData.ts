@@ -1,11 +1,40 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import type { MirrorNodeBlocksPage } from '../../../src/relay/lib/types/mirrorNode';
+import type { MirrorNodeAccountFixture, MirrorNodeContractFixture, MirrorNodeErrorFixture } from './types';
+
+type MirrorNodeErrorResponse =
+  | 'badGateway'
+  | 'contractReverted'
+  | 'failInvalid'
+  | 'gatewayTimeout'
+  | 'genericBadRequest'
+  | 'internalServerError'
+  | 'invalidTransaction'
+  | 'notFound'
+  | 'notSuported'
+  | 'requestRejected'
+  | 'serviceUnavailable'
+  | 'stateOverridesNotSupported'
+  | 'tooManyRequests';
+
+type MockData = {
+  accountEvmAddress: string;
+  account: MirrorNodeAccountFixture;
+  blocks: MirrorNodeBlocksPage;
+  contractEvmAddress: string;
+  contract: MirrorNodeContractFixture;
+  tokenId: string;
+  tokenLongZero: string;
+  // src has no type for Mirror Node token responses.
+  token: Record<string, unknown>;
+} & Record<MirrorNodeErrorResponse, MirrorNodeErrorFixture>;
+
 export const mockData = {
   accountEvmAddress: '0x00000000000000000000000000000000000003f6',
   account: {
     account: '0.0.1014',
     alias: null,
-    auto_renew_period: 7776000,
     balance: {
       balance: 0,
       timestamp: '1654168500.007651338',
@@ -14,12 +43,6 @@ export const mockData = {
     deleted: false,
     ethereum_nonce: 7,
     evm_address: '0x00000000000000000000000000000000000003f6',
-    expiry_timestamp: null,
-    key: {
-      _type: 'ED25519',
-      key: '0aa8e21064c61eab86e2a9c164565b4e7a9a4146106e0a6cd03a8c395a110e92',
-    },
-    max_automatic_token_associations: 0,
     memo: '',
     receiver_sig_required: null,
     transactions: [],
@@ -77,8 +100,6 @@ export const mockData = {
   contract: {
     contract_id: '0.0.2000',
     evm_address: '0000000000000000000000000000000000001f41',
-    file_id: '0.0.1000',
-    obtainer_id: '0.0.3000',
     timestamp: {
       from: '1651560386.060890949',
       to: null,
@@ -93,11 +114,9 @@ export const mockData = {
       key: 10101,
     },
     auto_renew_account: '0.1.2',
-    auto_renew_period: null,
     created_timestamp: '1234567890.000000001',
     deleted: false,
     decimals: 1000,
-    expiry_timestamp: null,
     freeze_default: false,
     freeze_key: {
       _type: 'ProtobufEncoded',
@@ -299,4 +318,4 @@ export const mockData = {
       ],
     },
   },
-};
+} satisfies MockData;

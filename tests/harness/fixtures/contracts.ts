@@ -1,20 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
-export const defaultContract = {
-  admin_key: null,
-  auto_renew_account: null,
-  auto_renew_period: 7776000,
+import type { IContractCallRequest } from '../../../src/relay/lib/types/mirrorNode';
+import type { MirrorNodeContractFixture } from './types';
+
+export const defaultContract: MirrorNodeContractFixture = {
   contract_id: '0.0.1052',
   created_timestamp: '1659622477.294172233',
-  deleted: false,
-  evm_address: null,
-  expiration_timestamp: null,
-  file_id: '0.0.1051',
-  max_automatic_token_associations: 0,
-  memo: '',
-  obtainer_id: null,
-  permanent_removal: null,
-  proxy_account_id: null,
+  evm_address: '0x000000000000000000000000000000000000041c',
   timestamp: {
     from: '1659622477.294172233',
     to: null,
@@ -29,7 +21,7 @@ export const defaultCallData = {
   data: '0x0606',
   gas: 1000000,
   value: null,
-};
+} satisfies IContractCallRequest;
 
 export const defaultErrorMessageText = 'Set to revert';
 

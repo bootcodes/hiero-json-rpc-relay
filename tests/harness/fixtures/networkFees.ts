@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
-export const defaultNetworkFees = {
+import type { INetworkFees } from '../../../src/relay/lib/types/mirrorNode';
+
+export const defaultNetworkFees: INetworkFees = {
   fees: [
     {
       gas: 77,
