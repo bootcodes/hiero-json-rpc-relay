@@ -20,13 +20,13 @@ import {
   NO_TRANSACTIONS,
 } from '../../../harness/fixtures/eth';
 import { defaultFromLongZeroAddress } from '../../../harness/fixtures/values';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
 describe('@ethGetTransactionByHash eth_getTransactionByHash tests', async function () {
   this.timeout(100000);
-  const { restMock, ethImpl } = generateEthTestEnv();
+  const { restMock, ethImpl } = useEthEnv();
   const from = '0x00000000000000000000000000000000000003f7';
   const evm_address = '0xc37f417fa09933335240fca72dd257bfbde9c275';
   const contractResultMock = {
@@ -65,7 +65,6 @@ describe('@ethGetTransactionByHash eth_getTransactionByHash tests', async functi
   const requestDetails = new RequestDetails({ requestId: 'eth_getTransactionByHashTest', ipAddress: '0.0.0.0' });
 
   this.beforeEach(function () {
-    restMock.reset();
     // record-file blocks fill created_contract_ids, so the deployment check trusts an empty list without a lookup
     restMock.onGet(`blocks/${contractResultMock.block_hash}`).reply(200, JSON.stringify(DEFAULT_BLOCK));
     restMock.onGet(`accounts/${defaultFromLongZeroAddress}${NO_TRANSACTIONS}`).reply(
