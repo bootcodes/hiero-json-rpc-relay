@@ -12,7 +12,7 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import { requestAbortReason } from '../../../../src/relay/lib/utils/requestAbort';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { defaultErrorMessageHex } from '../../../harness/fixtures/defaults';
+import { defaultErrorMessageHex } from '../../../harness/fixtures/contracts';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,

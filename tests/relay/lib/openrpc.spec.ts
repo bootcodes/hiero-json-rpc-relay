@@ -37,6 +37,18 @@ import { TxPoolImpl } from '../../../src/relay/lib/txpool';
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { Web3Impl } from '../../../src/relay/lib/web3';
 import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
+import { defaultBlock } from '../../harness/fixtures/blocks';
+import {
+  defaultContractResults,
+  defaultDetailedContractResultByHash,
+  defaultDetailedContractResults,
+  defaultDetailedContractResults2,
+  defaultDetailedContractResults3,
+} from '../../harness/fixtures/contractResults';
+import { defaultCallData, defaultContract } from '../../harness/fixtures/contracts';
+import { CONTRACT_RESULT_MOCK, NOT_FOUND_RES } from '../../harness/fixtures/eth';
+import { defaultLogs, defaultLogTopics } from '../../harness/fixtures/logs';
+import { defaultNetworkFees } from '../../harness/fixtures/networkFees';
 import {
   blockHash,
   blockNumber,
@@ -48,23 +60,11 @@ import {
   contractTimestamp1,
   contractTimestamp2,
   contractTimestamp3,
-  defaultBlock,
-  defaultCallData,
-  defaultContract,
-  defaultContractResults,
-  defaultDetailedContractResultByHash,
-  defaultDetailedContractResults,
-  defaultDetailedContractResults2,
-  defaultDetailedContractResults3,
   defaultEvmAddress,
   defaultFromLongZeroAddress,
-  defaultLogs,
-  defaultLogTopics,
-  defaultNetworkFees,
   defaultTxHash,
   signedTransactionHash,
-} from '../../harness/fixtures/defaults';
-import { CONTRACT_RESULT_MOCK, NOT_FOUND_RES } from '../../harness/fixtures/eth';
+} from '../../harness/fixtures/values';
 import { asSdkClientProvider } from '../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../harness/stubs/workersPool';
 

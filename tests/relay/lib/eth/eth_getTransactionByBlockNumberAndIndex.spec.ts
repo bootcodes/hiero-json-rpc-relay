@@ -15,7 +15,7 @@ import { type Transaction } from '../../../../src/relay/lib/model';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
-import { defaultContractResults, defaultDetailedContractResults } from '../../../harness/fixtures/defaults';
+import { defaultContractResults, defaultDetailedContractResults } from '../../../harness/fixtures/contractResults';
 import {
   BLOCK_HASH_TRIMMED,
   BLOCK_NUMBER_HEX,

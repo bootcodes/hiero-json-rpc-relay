@@ -18,7 +18,7 @@ import WsMetricRegistry from '../../../../src/ws-server/metrics/wsMetricRegistry
 import { SubscriptionService } from '../../../../src/ws-server/service/subscriptionService';
 import { type WsContext } from '../../../../src/ws-server/types';
 import { WS_CONSTANTS } from '../../../../src/ws-server/utils/constants';
-import { contractAddress1, contractAddress2 } from '../../../harness/fixtures/defaults';
+import { contractAddress1, contractAddress2 } from '../../../harness/fixtures/values';
 import { assertJsonRpcError, assertJsonRpcResult } from '../../helper';
 chai.use(chaiAsPromised);
 

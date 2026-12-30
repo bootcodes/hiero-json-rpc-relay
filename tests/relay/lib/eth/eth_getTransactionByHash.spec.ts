@@ -6,7 +6,7 @@ import chaiAsPromised from 'chai-as-promised';
 import { Transaction, Transaction1559, Transaction2930 } from '../../../../src/relay/lib/model';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
-import { defaultDetailedContractResultByHash, defaultFromLongZeroAddress } from '../../../harness/fixtures/defaults';
+import { defaultDetailedContractResultByHash } from '../../../harness/fixtures/contractResults';
 import {
   DEFAULT_AUTHORIZATION_LIST,
   DEFAULT_BLOCK,
@@ -18,6 +18,7 @@ import {
   EMPTY_LOGS_RESPONSE,
   NO_TRANSACTIONS,
 } from '../../../harness/fixtures/eth';
+import { defaultFromLongZeroAddress } from '../../../harness/fixtures/values';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 
 use(chaiAsPromised);

@@ -34,7 +34,6 @@ import {
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { MIRROR_NODE_BLACKLISTED_ADDRESS, mockData } from '../../../harness/fixtures/defaults';
 import {
   ACCOUNT_ADDRESS_1,
   DEFAULT_NETWORK_FEES,
@@ -42,6 +41,8 @@ import {
   ONE_TINYBAR_IN_WEI_HEX,
   RECEIVER_ADDRESS,
 } from '../../../harness/fixtures/eth';
+import { mockData } from '../../../harness/fixtures/mockData';
+import { MIRROR_NODE_BLACKLISTED_ADDRESS } from '../../../harness/fixtures/values';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 

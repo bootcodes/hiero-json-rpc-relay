@@ -13,12 +13,7 @@ import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import {
-  contractHash3,
-  defaultContractResults,
-  defaultContractResultsOnlyHash2,
-  defaultLogs1,
-} from '../../../harness/fixtures/defaults';
+import { defaultContractResults, defaultContractResultsOnlyHash2 } from '../../../harness/fixtures/contractResults';
 import {
   ACCOUNT_ADDRESS_1,
   BLOCK_HASH,
@@ -35,6 +30,8 @@ import {
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
+import { defaultLogs1 } from '../../../harness/fixtures/logs';
+import { contractHash3 } from '../../../harness/fixtures/values';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';

@@ -3,7 +3,7 @@
 import { expect } from 'chai';
 
 import { MirrorNodeClientError } from '../../../../src/relay/lib/errors/MirrorNodeClientError';
-import { mockData } from '../../../harness/fixtures/defaults';
+import { mockData } from '../../../harness/fixtures/mockData';
 
 describe('MirrorNodeClientError', () => {
   const mirrorNodeError = (statusCode: number, body: unknown): MirrorNodeClientError =>

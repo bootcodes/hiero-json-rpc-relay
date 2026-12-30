@@ -3,7 +3,7 @@ import { expect } from 'chai';
 
 import type { AuthorizationListEntry } from '../../../../src/relay/lib/model';
 import { validateAuthorizationList } from '../../../../src/relay/lib/validators/authorizationList';
-import { contractAddress1 } from '../../../harness/fixtures/defaults';
+import { contractAddress1 } from '../../../harness/fixtures/values';
 
 describe('validateAuthorizationList', () => {
   const authEntry = {

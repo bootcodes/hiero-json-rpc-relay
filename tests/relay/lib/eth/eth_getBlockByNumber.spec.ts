@@ -19,11 +19,10 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import {
-  blockLogsBloom,
   DEFAULT_CONTRACT_RESULTS_BASE_FEE_PER_GAS,
   defaultContractResults,
   defaultDetailedContractResults,
-} from '../../../harness/fixtures/defaults';
+} from '../../../harness/fixtures/contractResults';
 import {
   BASE_FEE_PER_GAS_HEX,
   BLOCK_HASH,
@@ -67,6 +66,7 @@ import {
   NO_SUCH_BLOCK_EXISTS_RES,
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
+import { blockLogsBloom } from '../../../harness/fixtures/logs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';

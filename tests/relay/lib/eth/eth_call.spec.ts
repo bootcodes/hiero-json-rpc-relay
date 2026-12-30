@@ -27,14 +27,8 @@ import { Utils } from '../../../../src/relay/utils';
 import { ethCallFailing } from '../../../harness/assertions/failures';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import {
-  defaultCallData,
-  defaultContractResults,
-  defaultErrorMessageHex,
-  defaultErrorMessageText,
-  MIRROR_NODE_BLACKLISTED_ADDRESS,
-  mockData,
-} from '../../../harness/fixtures/defaults';
+import { defaultContractResults } from '../../../harness/fixtures/contractResults';
+import { defaultCallData, defaultErrorMessageHex, defaultErrorMessageText } from '../../../harness/fixtures/contracts';
 import {
   ACCOUNT_ADDRESS_1,
   CONTRACT_ADDRESS_1,
@@ -53,6 +47,8 @@ import {
   ONE_TINYBAR_IN_WEI_HEX,
   WRONG_CONTRACT_ADDRESS,
 } from '../../../harness/fixtures/eth';
+import { mockData } from '../../../harness/fixtures/mockData';
+import { MIRROR_NODE_BLACKLISTED_ADDRESS } from '../../../harness/fixtures/values';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider, type SdkClientProvider } from '../../../harness/stubs/hapiService';
 

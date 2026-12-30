@@ -9,8 +9,8 @@ import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
   defaultDetailedContractResults3,
-  defaultLogs,
-} from '../fixtures/defaults';
+} from '../fixtures/contractResults';
+import { defaultLogs } from '../fixtures/logs';
 
 export interface LogTransactionFixture {
   block_hash: string;

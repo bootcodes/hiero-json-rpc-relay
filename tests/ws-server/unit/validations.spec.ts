@@ -12,7 +12,7 @@ import { type IJsonRpcRequest } from '../../../src/server/koaJsonRpc/lib/IJsonRp
 import { WS_CONSTANTS } from '../../../src/ws-server/utils/constants';
 import { validateJsonRpcRequest, verifySupportedMethod } from '../../../src/ws-server/utils/utils';
 import { validateSubscribeEthLogsParams } from '../../../src/ws-server/utils/validators';
-import { contractAddress1, contractAddress2 } from '../../harness/fixtures/defaults';
+import { contractAddress1, contractAddress2 } from '../../harness/fixtures/values';
 import { RPC_METHODS, WsTestHelper } from '../helper';
 
 const logger = pino({ level: 'silent' });

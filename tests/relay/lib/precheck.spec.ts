@@ -16,8 +16,9 @@ import { Precheck } from '../../../src/relay/lib/precheck';
 import { expectedError } from '../../harness/assertions/failures';
 import { signTransaction } from '../../harness/builders/signedTransaction';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { blobVersionedHash, contractAddress1, mockData } from '../../harness/fixtures/defaults';
 import { ONE_TINYBAR_IN_WEI_HEX } from '../../harness/fixtures/eth';
+import { mockData } from '../../harness/fixtures/mockData';
+import { blobVersionedHash, contractAddress1 } from '../../harness/fixtures/values';
 
 const registry = new Registry();
 import sinon from 'sinon';

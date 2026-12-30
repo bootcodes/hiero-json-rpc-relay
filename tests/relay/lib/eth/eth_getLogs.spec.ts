@@ -26,8 +26,7 @@ import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
   defaultDetailedContractResults3,
-  defaultEvmAddress,
-} from '../../../harness/fixtures/defaults';
+} from '../../../harness/fixtures/contractResults';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER_2,
@@ -50,6 +49,7 @@ import {
   DEFAULT_NULL_LOG_TOPICS,
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
+import { defaultEvmAddress } from '../../../harness/fixtures/values';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';

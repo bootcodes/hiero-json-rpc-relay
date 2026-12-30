@@ -15,7 +15,7 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
-import { defaultDetailedContractResults } from '../../../harness/fixtures/defaults';
+import { defaultDetailedContractResults } from '../../../harness/fixtures/contractResults';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,

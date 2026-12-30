@@ -20,15 +20,10 @@ import type {
 } from '../../../src/relay/lib/types/mirrorNode';
 import type { ExpectedTransaction } from '../assertions/relayAssertions';
 import { toHex } from '../builders/primitives';
-import {
-  defaultDetailedContractResultByHash,
-  defaultEvmAddress,
-  defaultLogs1,
-  defaultLogs2,
-  defaultLogs3,
-  LONG_ZERO_ADDRESS,
-  mockData,
-} from './defaults';
+import { defaultDetailedContractResultByHash } from './contractResults';
+import { defaultLogs1, defaultLogs2, defaultLogs3 } from './logs';
+import { mockData } from './mockData';
+import { defaultEvmAddress, LONG_ZERO_ADDRESS } from './values';
 
 // Mirror Node v0.167.1 OpenAPI marks these fields nullable, but the src types do not. The fixtures keep the
 // real nulls; drop these aliases once the src types are fixed against the Mirror Node contract suite.

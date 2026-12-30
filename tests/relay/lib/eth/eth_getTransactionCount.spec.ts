@@ -18,8 +18,9 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import { type TransactionPoolService } from '../../../../src/relay/lib/types/transactionPool';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
-import { defaultDetailedContractResults, mockData } from '../../../harness/fixtures/defaults';
+import { defaultDetailedContractResults } from '../../../harness/fixtures/contractResults';
 import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from '../../../harness/fixtures/eth';
+import { mockData } from '../../../harness/fixtures/mockData';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
