@@ -1,37 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { Hbar, HbarUnit } from '@hiero-ledger/sdk';
 import { expect } from 'chai';
-import crypto from 'crypto';
-import { ethers } from 'ethers';
 
 import { type Eth, type JsonRpcError } from '../../src/relay';
 import { numberTo0x, toHash32 } from '../../src/relay/formatters';
-import constants from '../../src/relay/lib/constants';
 import { type Log } from '../../src/relay/lib/model';
 import { type ContractService } from '../../src/relay/lib/services/ethService/contractService/ContractService';
 import {
   type IContractCallRequest,
   type IGetLogsParams,
-  type IMirrorNodeTransactionRecord,
   type MirrorNodeContractLog,
   type RequestDetails,
 } from '../../src/relay/lib/types';
-
-// Randomly generated key
-const defaultPrivateKey = '8841e004c6f47af679c91d9282adc62aeb9fabd19cdff6a9da5a358d0613c30a';
-
-const getQueryParams = (params: object): string => {
-  if (!Object.keys(params).length) {
-    return '';
-  }
-
-  return '?'.concat(
-    Object.entries(params)
-      .map(([key, value]) => `${key}=${value}`)
-      .join('&'),
-  );
-};
 
 const expectUnsupportedMethod = (result: JsonRpcError): void => {
   expect(result).to.have.property('code');
@@ -44,15 +24,6 @@ const expectUnsupportedMethod = (result: JsonRpcError): void => {
 
 const expectedError = (): void => {
   expect(true).to.eq(false);
-};
-
-const signTransaction = async (transaction: ethers.TransactionRequest, key = defaultPrivateKey): Promise<string> => {
-  const wallet = new ethers.Wallet(key);
-  return wallet.signTransaction(transaction);
-};
-
-const random20BytesAddress = (addHexPrefix = true): string => {
-  return (addHexPrefix ? '0x' : '') + crypto.randomBytes(20).toString('hex');
 };
 
 /**
@@ -78,10 +49,6 @@ export const growthRatioFor4xInput = <T>(
     return fastest;
   };
   return fastestMs(4 * size) / fastestMs(size);
-};
-
-export const toHex = (num: number | bigint | string): string => {
-  return `0x${Number(num).toString(16)}`;
 };
 
 export const ethCallFailing = async <E>(
@@ -460,7 +427,7 @@ const mockData = {
   },
 };
 
-export { expectUnsupportedMethod, expectedError, signTransaction, mockData, random20BytesAddress, getQueryParams };
+export { expectUnsupportedMethod, expectedError, mockData };
 
 export const bytecode =
   '0x608060405234801561001057600080fd5b5060405161078938038061078983398181016040528101906100329190';
@@ -895,53 +862,6 @@ export const defaultDetailedContractResultByHash = {
   nonce: 1,
 };
 
-export const buildCryptoTransferTransaction = (
-  from: string,
-  to: string,
-  amount: number,
-  args: { timestamp?: string; transactionHash?: string; transactionId?: string } = {},
-): IMirrorNodeTransactionRecord => {
-  return {
-    assessed_custom_fees: [],
-    bytes: null,
-    charged_tx_fee: 2116872,
-    consensus_timestamp: args.timestamp || '1669207658.365113311',
-    entity_id: null,
-    max_fee: '100000000',
-    memo_base64: 'UmVsYXkgdGVzdCB0b2tlbiB0cmFuc2Zlcg==',
-    name: 'CRYPTOTRANSFER',
-    nft_transfers: [],
-    node: '0.0.8',
-    nonce: 0,
-    parent_consensus_timestamp: null,
-    result: 'SUCCESS',
-    scheduled: false,
-    staking_reward_transfers: [],
-    token_transfers: [],
-    transaction_hash: args.transactionHash || 'OpCU4upAgJEBv2bjaoIurl4UYI4tuNA44ChtlKj+l0g0EvKbBpVI7lmnzeswVibQ',
-    transaction_id: args.transactionId || '0.0.28527683-1669207645-620109637',
-    transfers: [
-      {
-        account: '0.0.8',
-        amount: 99202,
-        is_approval: false,
-      },
-      {
-        account: from,
-        amount: -1 * amount,
-        is_approval: false,
-      },
-      {
-        account: to,
-        amount: amount,
-        is_approval: false,
-      },
-    ],
-    valid_duration_seconds: '120',
-    valid_start_timestamp: '1669207645.620109637',
-  };
-};
-
 export const defaultEthereumTransactions = [
   {
     bytes: null,
@@ -1032,41 +952,6 @@ export const defaultCallData = {
 export const defaultErrorMessageText = 'Set to revert';
 export const defaultErrorMessageHex =
   '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d53657420746f2072657665727400000000000000000000000000000000000000';
-
-export const calculateTxRecordChargeAmount = (exchangeRateIncents: number): number => {
-  const txQueryCostInCents = constants.NETWORK_FEES_IN_CENTS.TRANSACTION_GET_RECORD;
-  const hbarToTinybar = Hbar.from(1, HbarUnit.Hbar).toTinybars().toNumber();
-  return Math.round((txQueryCostInCents / exchangeRateIncents) * hbarToTinybar);
-};
-
-export const estimateFileTransactionsFee = (
-  callDataSize: number,
-  fileChunkSize: number,
-  currentNetworkExchangeRateInCents: number,
-): number => {
-  const fileCreateTransactions = 1;
-  const fileCreateFeeInCents = constants.NETWORK_FEES_IN_CENTS.FILE_CREATE_PER_5_KB;
-
-  // The first chunk goes in with FileCreateTransaciton, the rest are FileAppendTransactions
-  const fileAppendTransactions = Math.floor(callDataSize / fileChunkSize) - 1;
-  const lastFileAppendChunkSize = callDataSize % fileChunkSize;
-
-  const fileAppendFeeInCents = constants.NETWORK_FEES_IN_CENTS.FILE_APPEND_PER_5_KB;
-  const lastFileAppendChunkFeeInCents =
-    constants.NETWORK_FEES_IN_CENTS.FILE_APPEND_BASE_FEE +
-    lastFileAppendChunkSize * constants.NETWORK_FEES_IN_CENTS.FILE_APPEND_RATE_PER_BYTE;
-
-  const totalTxFeeInCents =
-    fileCreateTransactions * fileCreateFeeInCents +
-    fileAppendFeeInCents * fileAppendTransactions +
-    lastFileAppendChunkFeeInCents;
-
-  const estimatedTxFee = Math.round(
-    (totalTxFeeInCents / currentNetworkExchangeRateInCents) * constants.HBAR_TO_TINYBAR_COEF,
-  );
-
-  return estimatedTxFee;
-};
 
 /**
  * Verifies the result of a function call.

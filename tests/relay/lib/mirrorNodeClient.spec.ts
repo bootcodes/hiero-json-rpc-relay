@@ -31,8 +31,9 @@ import {
   type MirrorNodeTransactionRecord,
   RequestDetails,
 } from '../../../src/relay/lib/types';
+import { random20BytesAddress } from '../../harness/builders/primitives';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { mockData, random20BytesAddress } from '../helpers';
+import { mockData } from '../helpers';
 chai.use(chaiAsPromised);
 
 describe('MirrorNodeClient', async function () {

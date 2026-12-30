@@ -24,8 +24,8 @@ import { CacheClientFactory } from '../../../src/relay/lib/factories/cacheClient
 import { HbarLimitService } from '../../../src/relay/lib/services/hbarLimitService';
 import { type ITransfer } from '../../../src/relay/lib/types';
 import { type SpendingPlanConfig } from '../../../src/relay/lib/types/spendingPlanConfig';
+import { estimateFileTransactionsFee } from '../../harness/builders/fees';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { estimateFileTransactionsFee } from '../../relay/helpers';
 import type MetricsClient from '../clients/metricsClient';
 import type MirrorClient from '../clients/mirrorClient';
 import type RelayClient from '../clients/relayClient';

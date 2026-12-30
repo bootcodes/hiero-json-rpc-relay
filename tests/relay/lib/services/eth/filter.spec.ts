@@ -16,10 +16,11 @@ import { CacheClientFactory } from '../../../../../src/relay/lib/factories/cache
 import { type Log } from '../../../../../src/relay/lib/model';
 import { CommonService, FilterService } from '../../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../../src/relay/lib/types';
+import { toHex } from '../../../../harness/builders/primitives';
 import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
 import { mockWorkersPool } from '../../../../harness/stubs/workersPool';
 import RelayAssertions from '../../../assertions';
-import { defaultBlock, defaultEvmAddress, defaultLogs1, defaultLogTopics, toHex } from '../../../helpers';
+import { defaultBlock, defaultEvmAddress, defaultLogs1, defaultLogTopics } from '../../../helpers';
 
 const logger = pino({ level: 'silent' });
 const registry = new Registry();

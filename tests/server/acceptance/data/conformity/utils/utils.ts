@@ -3,7 +3,7 @@ import axios from 'axios';
 
 import { numberTo0x, toHash32 } from '../../../../../../src/relay/formatters';
 import { type MirrorNodeContractLog } from '../../../../../../src/relay/lib/types/mirrorNode';
-import { signTransaction } from '../../../../../relay/helpers';
+import { signTransaction } from '../../../../../harness/builders/signedTransaction';
 import { localNodeAccountPrivateKey, sendAccountAddress } from './constants';
 import {
   type JsonRpcRequest,

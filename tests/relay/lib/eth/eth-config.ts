@@ -18,6 +18,7 @@ import type {
   MirrorNodeContractResultDetails,
   MirrorNodeContractResultsPage,
 } from '../../../../src/relay/lib/types/mirrorNode';
+import { toHex } from '../../../harness/builders/primitives';
 import type { ExpectedTransaction } from '../../assertions';
 import {
   defaultDetailedContractResultByHash,
@@ -27,7 +28,6 @@ import {
   defaultLogs3,
   LONG_ZERO_ADDRESS,
   mockData,
-  toHex,
 } from '../../helpers';
 
 // Mirror Node v0.167.1 OpenAPI marks these fields nullable, but the src types do not. The fixtures keep the

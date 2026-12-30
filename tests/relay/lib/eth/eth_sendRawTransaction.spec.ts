@@ -38,11 +38,11 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { HbarLimitService } from '../../../../src/relay/lib/services/hbarLimitService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { Utils } from '../../../../src/relay/utils';
+import { signTransaction } from '../../../harness/builders/signedTransaction';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import RelayAssertions from '../../assertions';
-import { signTransaction } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,
   CONTRACT_RESPONSE_MOCK,

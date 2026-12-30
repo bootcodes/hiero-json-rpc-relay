@@ -12,8 +12,8 @@ import { RPC_PARAM_LAYOUT_KEY } from '../../../src/relay/lib/decorators/rpcParam
 import { RPC_LAYOUT } from '../../../src/relay/lib/decorators/rpcParamLayoutConfig.decorator';
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { Utils } from '../../../src/relay/utils';
+import { estimateFileTransactionsFee } from '../../harness/builders/fees';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { estimateFileTransactionsFee } from '../helpers';
 
 describe('Utils', () => {
   describe('addPercentageBufferToGasPrice', () => {

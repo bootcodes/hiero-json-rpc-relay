@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { signTransaction } from '../../../../../relay/helpers';
+import { signTransaction } from '../../../../../harness/builders/signedTransaction';
 import {
   createContractLegacyTransactionAndBlockHash,
   currentBlockHash,
