@@ -1,130 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { expect } from 'chai';
-
-import { type Eth, type JsonRpcError } from '../../src/relay';
-import { numberTo0x, toHash32 } from '../../src/relay/formatters';
-import { type Log } from '../../src/relay/lib/model';
-import { type ContractService } from '../../src/relay/lib/services/ethService/contractService/ContractService';
-import {
-  type IContractCallRequest,
-  type IGetLogsParams,
-  type MirrorNodeContractLog,
-  type RequestDetails,
-} from '../../src/relay/lib/types';
-
-const expectUnsupportedMethod = (result: JsonRpcError): void => {
-  expect(result).to.have.property('code');
-  expect(result.code).to.be.equal(-32601);
-  expect(result).to.have.property('name');
-  expect(result.name).to.be.equal('Method not found');
-  expect(result).to.have.property('message');
-  expect(result.message).to.be.equal('Unsupported JSON-RPC method');
-};
-
-const expectedError = (): void => {
-  expect(true).to.eq(false);
-};
-
-/**
- * How much slower `measure` gets when its input grows 4×: the ratio of the fastest of `runs` timings at
- * `4 * size` to the fastest at `size`. ≈4 for linear work, ≈16 for quadratic work. A ratio, unlike an
- * absolute duration, does not depend on how fast the machine is or on coverage instrumentation, and
- * keeping the fastest run filters out GC pauses and scheduler noise. Only `measure` is timed.
- */
-export const growthRatioFor4xInput = <T>(
-  size: number,
-  setup: (size: number) => T,
-  measure: (input: T) => void,
-  runs = 3,
-): number => {
-  const fastestMs = (n: number): number => {
-    let fastest = Infinity;
-    for (let run = 0; run < runs; run++) {
-      const input = setup(n);
-      const start = performance.now();
-      measure(input);
-      fastest = Math.min(fastest, performance.now() - start);
-    }
-    return fastest;
-  };
-  return fastestMs(4 * size) / fastestMs(size);
-};
-
-export const ethCallFailing = async <E>(
-  contractService: Pick<ContractService, 'call'>,
-  args: IContractCallRequest,
-  block: string | null,
-  requestDetails: RequestDetails,
-  assertFunc: (error: E) => void,
-): Promise<void> => {
-  let hasError = false;
-  try {
-    await contractService.call(args, block, requestDetails);
-  } catch (error) {
-    hasError = true;
-    assertFunc(error as E);
-  }
-  expect(hasError).to.eq(true);
-};
-
-type GetLogsFilter = { [K in keyof IGetLogsParams]: IGetLogsParams[K] | null };
-
-export async function ethGetLogsFailing<E>(
-  ethImpl: Eth,
-  args: [filter: GetLogsFilter, requestDetails: RequestDetails],
-  assertFunc: (error: E) => void,
-): Promise<void> {
-  let hasError = false;
-  try {
-    await ethImpl.getLogs(...(args as Parameters<Eth['getLogs']>));
-    expect(true).to.eq(false);
-  } catch (error) {
-    hasError = true;
-    assertFunc(error as E);
-  }
-  expect(hasError).to.eq(true);
-}
-
-interface LogTransactionFixture {
-  block_hash: string;
-  block_number: number;
-  hash: string;
-  timestamp: string;
-  transaction_index: number;
-}
-
-export const expectLogData = (res: Log, log: MirrorNodeContractLog, tx: LogTransactionFixture): void => {
-  expect(res.address).to.eq(log.address);
-  expect(res.blockHash).to.eq(toHash32(tx.block_hash));
-  expect(res.blockHash.length).to.eq(66);
-  expect(res.blockTimestamp).to.eq(numberTo0x(Number(tx.timestamp.split('.')[0])));
-  expect(res.blockNumber).to.eq(numberTo0x(tx.block_number));
-  expect(res.data).to.eq(log.data);
-  expect(res.logIndex).to.eq(numberTo0x(log.index));
-  expect(res.removed).to.eq(false);
-  expect(res.topics).to.exist;
-  expect(res.topics).to.deep.eq(log.topics);
-  expect(res.transactionHash).to.eq(tx.hash);
-  expect(res.transactionHash.length).to.eq(66);
-  expect(res.transactionIndex).to.eq(numberTo0x(tx.transaction_index));
-};
-
-export const expectLogData1 = (res: Log): void => {
-  expectLogData(res, defaultLogs.logs[0], defaultDetailedContractResults);
-};
-
-export const expectLogData2 = (res: Log): void => {
-  expectLogData(res, defaultLogs.logs[1], defaultDetailedContractResults);
-};
-
-export const expectLogData3 = (res: Log): void => {
-  expectLogData(res, defaultLogs.logs[2], defaultDetailedContractResults2);
-};
-
-export const expectLogData4 = (res: Log): void => {
-  expectLogData(res, defaultLogs.logs[3], defaultDetailedContractResults3);
-};
+import { numberTo0x } from '../../src/relay/formatters';
 
 const mockData = {
   accountEvmAddress: '0x00000000000000000000000000000000000003f6',
@@ -427,7 +303,7 @@ const mockData = {
   },
 };
 
-export { expectUnsupportedMethod, expectedError, mockData };
+export { mockData };
 
 export const bytecode =
   '0x608060405234801561001057600080fd5b5060405161078938038061078983398181016040528101906100329190';
@@ -952,32 +828,3 @@ export const defaultCallData = {
 export const defaultErrorMessageText = 'Set to revert';
 export const defaultErrorMessageHex =
   '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d53657420746f2072657665727400000000000000000000000000000000000000';
-
-/**
- * Verifies the result of a function call.
- * @param {() => Promise<T>} func - The function to call.
- * @param {Partial<T> | null} expected - The expected result.
- * @param {string} [errorMessage] - The expected error message.
- * @param {Function | Error} [errorType] - The expected error type.
- * @returns {Promise<void>} - A promise that resolves when the verification is complete.
- * @template T
- */
-export const verifyResult = async <T>(
-  func: () => Promise<T>,
-  expected: Partial<T> | null,
-  errorMessage?: string,
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
-  errorType?: Function | Error,
-): Promise<void> => {
-  if (expected) {
-    await expect(func()).to.eventually.deep.include(expected);
-  } else {
-    if (errorType) {
-      await expect(func()).to.eventually.be.rejectedWith(errorType, errorMessage);
-    } else if (errorMessage) {
-      await expect(func()).to.eventually.be.rejectedWith(errorMessage);
-    } else {
-      await expect(func()).to.eventually.be.rejected;
-    }
-  }
-};

@@ -36,11 +36,11 @@ import {
   type MirrorNodeContractResultStateChange,
   RequestDetails,
 } from '../../../src/relay/lib/types';
+import RelayAssertions from '../../harness/assertions/relayAssertions';
 import { getQueryParams } from '../../harness/builders/primitives';
 import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../harness/lifecycle/ethTestEnv';
 import { assertExists } from '../../helpers/typeAssertions';
-import RelayAssertions from '../assertions';
 
 type SyntheticContractResult = Omit<MirrorNodeContractResult, 'gas_consumed' | 'nonce'> & {
   gas_consumed: null;

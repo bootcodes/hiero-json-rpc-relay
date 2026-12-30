@@ -10,7 +10,7 @@ import { numberTo0x } from '../../../src/relay/formatters';
 import { obtainBlockGasLimit } from '../../../src/relay/lib/config/blockGasLimit';
 import constants from '../../../src/relay/lib/constants';
 import { type EntityTraceState, type IFeeHistory, type MirrorNodeBlock } from '../../../src/relay/lib/types';
-import RelayAssertions from '../../relay/assertions';
+import RelayAssertions from '../../harness/assertions/relayAssertions';
 
 chai.use(chaiExclude);
 

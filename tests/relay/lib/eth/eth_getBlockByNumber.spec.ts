@@ -16,11 +16,11 @@ import { type Block, type Transaction, type Transaction1559 } from '../../../../
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';
-import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
   DEFAULT_CONTRACT_RESULTS_BASE_FEE_PER_GAS,

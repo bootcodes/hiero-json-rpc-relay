@@ -13,8 +13,8 @@ import { numberTo0x } from '../../../src/relay/formatters';
 import { TracerType } from '../../../src/relay/lib/constants';
 // Helper functions/constants from local resources
 import { Constants as ValidatorConstants, TYPES } from '../../../src/relay/lib/validators';
+import RelayAssertions from '../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
-import RelayAssertions from '../../relay/assertions';
 import type MirrorClient from '../clients/mirrorClient';
 import type RelayClient from '../clients/relayClient';
 import type ServicesClient from '../clients/servicesClient';

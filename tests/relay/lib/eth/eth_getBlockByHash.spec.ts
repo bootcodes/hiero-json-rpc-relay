@@ -8,11 +8,11 @@ import { MirrorNodeClientError, predefined } from '../../../../src/relay';
 import { ASCIIToHex, numberTo0x, prepend0x } from '../../../../src/relay/formatters';
 import { SDKClient } from '../../../../src/relay/lib/clients';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';
-import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
   DEFAULT_CONTRACT_RESULTS_BASE_FEE_PER_GAS,

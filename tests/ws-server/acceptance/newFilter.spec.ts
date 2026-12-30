@@ -3,7 +3,7 @@
 import { expect } from 'chai';
 import { ethers, type WebSocketProvider } from 'ethers';
 
-import RelayAssertions from '../../relay/assertions';
+import RelayAssertions from '../../harness/assertions/relayAssertions';
 import { Utils } from '../../server/helpers/utils';
 import { WsTestConstant, WsTestHelper } from '../helper';
 

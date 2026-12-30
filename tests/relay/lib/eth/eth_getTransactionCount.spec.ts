@@ -16,10 +16,10 @@ import { type AccountService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { type TransactionPoolService } from '../../../../src/relay/lib/types/transactionPool';
+import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import RelayAssertions from '../../assertions';
 import { defaultDetailedContractResults, mockData } from '../../helpers';
 import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from './eth-config';
 

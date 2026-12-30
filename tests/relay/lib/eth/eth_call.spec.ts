@@ -24,16 +24,16 @@ import {
   validateParams,
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
+import { ethCallFailing } from '../../../harness/assertions/failures';
+import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider, type SdkClientProvider } from '../../../harness/stubs/hapiService';
-import RelayAssertions from '../../assertions';
 import {
   defaultCallData,
   defaultContractResults,
   defaultErrorMessageHex,
   defaultErrorMessageText,
-  ethCallFailing,
   MIRROR_NODE_BLACKLISTED_ADDRESS,
   mockData,
 } from '../../helpers';

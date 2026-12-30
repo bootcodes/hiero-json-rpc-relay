@@ -13,6 +13,14 @@ import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICach
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type IGetLogsParams, RequestDetails } from '../../../../src/relay/lib/types';
+import { ethGetLogsFailing } from '../../../harness/assertions/failures';
+import {
+  expectLogData,
+  expectLogData1,
+  expectLogData2,
+  expectLogData3,
+  expectLogData4,
+} from '../../../harness/assertions/logs';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
@@ -22,12 +30,6 @@ import {
   defaultDetailedContractResults2,
   defaultDetailedContractResults3,
   defaultEvmAddress,
-  ethGetLogsFailing,
-  expectLogData,
-  expectLogData1,
-  expectLogData2,
-  expectLogData3,
-  expectLogData4,
 } from '../../helpers';
 import {
   BLOCK_HASH,

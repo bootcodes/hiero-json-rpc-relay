@@ -24,7 +24,7 @@ import {
   serializeUnsignedTransaction,
   unsignedSerializedTransactionHex,
 } from '../../../../src/relay/lib/utils/rawTransaction';
-import { growthRatioFor4xInput } from '../../helpers';
+import { growthRatioFor4xInput } from '../../../harness/assertions/complexity';
 
 const wallet = new Wallet('0x' + '11'.repeat(32));
 const chainId = 298;

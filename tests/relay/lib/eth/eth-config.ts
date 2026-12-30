@@ -18,8 +18,8 @@ import type {
   MirrorNodeContractResultDetails,
   MirrorNodeContractResultsPage,
 } from '../../../../src/relay/lib/types/mirrorNode';
+import type { ExpectedTransaction } from '../../../harness/assertions/relayAssertions';
 import { toHex } from '../../../harness/builders/primitives';
-import type { ExpectedTransaction } from '../../assertions';
 import {
   defaultDetailedContractResultByHash,
   defaultEvmAddress,

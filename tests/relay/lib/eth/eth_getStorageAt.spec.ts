@@ -13,10 +13,10 @@ import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICach
 import constants from '../../../../src/relay/lib/constants';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import RelayAssertions from '../../assertions';
 import { defaultDetailedContractResults } from '../../helpers';
 import {
   BLOCK_HASH,

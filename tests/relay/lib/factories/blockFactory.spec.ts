@@ -8,7 +8,7 @@ import constants from '../../../../src/relay/lib/constants';
 import { BlockFactory } from '../../../../src/relay/lib/factories/blockFactory';
 import { type Block, type Transaction } from '../../../../src/relay/lib/model';
 import { type MirrorNodeBlock } from '../../../../src/relay/lib/types';
-import { growthRatioFor4xInput } from '../../helpers';
+import { growthRatioFor4xInput } from '../../../harness/assertions/complexity';
 
 const blockInfo = {
   timestamp: '0x698afa66',
