@@ -6,7 +6,7 @@ import sinon from 'sinon';
 
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { EMPTY_LOGS_RESPONSE } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 chai.use(chaiAsPromised);
 
@@ -86,7 +86,7 @@ const detailedResult = (hash: string, overrides: Record<string, unknown> = {}): 
 describe('@ethGetTransactionReceipt recorded consensus timestamp', function () {
   this.timeout(10000);
 
-  const { ethImpl, mirrorNodeInstance, restMock, cacheService } = generateEthTestEnv();
+  const { ethImpl, mirrorNodeInstance, restMock } = useEthEnv();
   const requestDetails = new RequestDetails({ requestId: 'ts-index', ipAddress: '0.0.0.0' });
 
   /**
@@ -112,8 +112,6 @@ describe('@ethGetTransactionReceipt recorded consensus timestamp', function () {
     requestedPaths().some((requested) => (typeof path === 'string' ? requested === path : path.test(requested)));
 
   beforeEach(async () => {
-    await cacheService.clear();
-    restMock.reset();
     sinon.restore();
   });
 

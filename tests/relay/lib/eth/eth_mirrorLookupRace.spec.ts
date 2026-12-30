@@ -8,14 +8,14 @@ import type { Transaction } from '../../../../src/relay/lib/model';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
 import { defaultDetailedContractResultByHash } from '../../../harness/fixtures/contractResults';
 import { DEFAULT_LOGS_3 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
 // A missing contract result followed by visible logs does not imply a synthetic transaction: the two mirror
 // requests can straddle an import commit.
 describe('transaction lookups racing mirror ingestion', function () {
-  const { restMock, ethImpl, mirrorNodeInstance, cacheService } = generateEthTestEnv();
+  const { restMock, ethImpl, mirrorNodeInstance } = useEthEnv();
   const sandbox = createSandbox();
   const hash = `0x${'93'.repeat(32)}`;
   const resultUrl = `contracts/results/${hash}?hbar=false`;
@@ -45,8 +45,6 @@ describe('transaction lookups racing mirror ingestion', function () {
   const requestedUrls = (): (string | undefined)[] => restMock.history.get.map(({ url }) => url);
 
   beforeEach(async () => {
-    restMock.reset();
-    await cacheService.clear();
     sandbox.stub(ethImpl['common'], 'resolveEvmAddress').callsFake(async (address) => address);
     sandbox.stub(ethImpl['common'], 'isContractDeployment').resolves(false);
     sandbox.stub(ethImpl['common'], 'getCurrentGasPriceForBlock').resolves('0x1');

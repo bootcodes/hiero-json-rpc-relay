@@ -4,11 +4,10 @@ import type MockAdapter from 'axios-mock-adapter';
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { ethers } from 'ethers';
-import sinon from 'sinon';
 
 import { type Eth, type JsonRpcError, type MirrorNodeClientError, predefined } from '../../../../src/relay';
 import { trimPrecedingZeros } from '../../../../src/relay/formatters';
-import { type MirrorNodeClient, SDKClient } from '../../../../src/relay/lib/clients';
+import { type MirrorNodeClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
@@ -50,14 +49,9 @@ import {
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
 import { defaultEvmAddress } from '../../../harness/fixtures/values';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 describe('@ethGetLogs using MirrorNode', async function () {
   this.timeout(100000);
@@ -71,11 +65,7 @@ describe('@ethGetLogs using MirrorNode', async function () {
   };
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
-    commonService,
-    mirrorNodeInstance,
   }: {
     restMock: MockAdapter;
     hapiServiceInstance: HAPIService;
@@ -83,7 +73,7 @@ describe('@ethGetLogs using MirrorNode', async function () {
     cacheService: ICacheClient;
     commonService: CommonService;
     mirrorNodeInstance: MirrorNodeClient;
-  } = generateEthTestEnv();
+  } = useEthEnv({ workersPool: true, stubSdkClient: true });
   const filteredLogs = {
     logs: [DEFAULT_LOGS.logs[0], DEFAULT_LOGS.logs[1]],
   };
@@ -92,22 +82,8 @@ describe('@ethGetLogs using MirrorNode', async function () {
 
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
-  before(async () => {
-    await mockWorkersPool(mirrorNodeInstance, commonService, cacheService);
-  });
-
   beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
-  });
-
-  afterEach(() => {
-    getSdkClientStub.restore();
   });
 
   describe('timeout', async function () {

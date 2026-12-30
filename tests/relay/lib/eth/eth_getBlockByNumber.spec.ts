@@ -4,11 +4,10 @@ import { fail } from 'assert';
 import type MockAdapter from 'axios-mock-adapter';
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
-import sinon from 'sinon';
 
 import { predefined } from '../../../../src/relay';
 import { ASCIIToHex, numberTo0x, prepend0x } from '../../../../src/relay/formatters';
-import { type MirrorNodeClient, SDKClient } from '../../../../src/relay/lib/clients';
+import { type MirrorNodeClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import constants from '../../../../src/relay/lib/constants';
 import { type EthImpl } from '../../../../src/relay/lib/eth';
@@ -67,24 +66,15 @@ import {
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
 import { blockLogsBloom } from '../../../harness/fixtures/logs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 describe('@ethGetBlockByNumber using MirrorNode', async function () {
   this.timeout(10000);
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
-    commonService,
-    mirrorNodeInstance,
   }: {
     restMock: MockAdapter;
     hapiServiceInstance: HAPIService;
@@ -92,7 +82,7 @@ describe('@ethGetBlockByNumber using MirrorNode', async function () {
     cacheService: ICacheClient;
     commonService: CommonService;
     mirrorNodeInstance: MirrorNodeClient;
-  } = generateEthTestEnv(true);
+  } = useEthEnv({ fixedFeeHistory: true, workersPool: true, stubSdkClient: true });
   const results = defaultContractResults.results;
   const TOTAL_GAS_USED = numberTo0x(results[0].gas_used + results[1].gas_used);
 
@@ -117,18 +107,8 @@ describe('@ethGetBlockByNumber using MirrorNode', async function () {
     expect(transactions[1].gas).equal(MAX_GAS_LIMIT2_HEX);
   }
 
-  before(async () => {
-    await mockWorkersPool(mirrorNodeInstance, commonService, cacheService);
-  });
-
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
     restMock.resetHandlers();
-
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     const modifiedNetworkFees = structuredClone(DEFAULT_NETWORK_FEES);
     modifiedNetworkFees.fees[2].gas *= 100;
     restMock.onGet('network/fees').reply(200, JSON.stringify(modifiedNetworkFees));
@@ -143,10 +123,6 @@ describe('@ethGetBlockByNumber using MirrorNode', async function () {
     restMock.onGet(`tokens/${defaultContractResults.results[0].contract_id}`).reply(200);
     restMock.onGet(`tokens/${defaultContractResults.results[1].contract_id}`).reply(200);
     restMock.onGet(`blocks/${BLOCK_HASH}`).reply(200, JSON.stringify(DEFAULT_BLOCK));
-  });
-
-  this.afterEach(() => {
-    getSdkClientStub.restore();
   });
 
   it('"eth_blockNumber" should return the latest block number', async function () {
