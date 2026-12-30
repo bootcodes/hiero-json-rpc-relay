@@ -3,6 +3,22 @@
 import { ConfigService } from '../../../../src/config-service/services';
 import { nanOrNumberTo0x, numberTo0x } from '../../../../src/relay/formatters';
 import constants from '../../../../src/relay/lib/constants';
+import type { AuthorizationListEntry } from '../../../../src/relay/lib/model';
+import type {
+  IAccountBalance,
+  IAccountInfo,
+  IContractStatePage,
+  IMirrorNodeContract,
+  IMirrorNodeLinks,
+  INetworkFees,
+  MirrorNodeBlock,
+  MirrorNodeBlocksPage,
+  MirrorNodeContractLog,
+  MirrorNodeContractResult,
+  MirrorNodeContractResultDetails,
+  MirrorNodeContractResultsPage,
+} from '../../../../src/relay/lib/types/mirrorNode';
+import type { ExpectedTransaction } from '../../assertions';
 import {
   defaultDetailedContractResultByHash,
   defaultEvmAddress,
@@ -13,6 +29,32 @@ import {
   mockData,
   toHex,
 } from '../../helpers';
+
+// Mirror Node v0.167.1 OpenAPI marks these fields nullable, but the src types do not. The fixtures keep the
+// real nulls; drop these aliases once the src types are fixed against the Mirror Node contract suite.
+type MirrorNodeBlockFixture = Omit<MirrorNodeBlock, 'size'> & { size: number | null };
+type MirrorNodeContractFixture = Omit<IMirrorNodeContract, 'timestamp'> & {
+  timestamp?: { from: string; to: string | null };
+};
+type MirrorNodeContractResultFixture = Omit<MirrorNodeContractResult, 'nonce' | 'contract_id'> & {
+  nonce: number | null;
+  contract_id: string | null;
+};
+// Mirror Node returns authorization lists in snake_case with an integer nonce; src types them as the relay's
+// camelCase AuthorizationListEntry.
+type MirrorNodeAuthorizationListEntryFixture = {
+  address: string;
+  chain_id: string;
+  nonce: number;
+  r: string;
+  s: string;
+  y_parity: string;
+};
+// Mirror Node error body (OpenAPI `Error` schema); src has no type for it.
+type MirrorNodeErrorFixture = {
+  _status: { messages: { message: string; detail?: string | null; data?: string | null }[] };
+};
+type MirrorNodeLogsPageFixture = { logs: MirrorNodeContractLog[]; links: IMirrorNodeLinks };
 
 export const BLOCK_TRANSACTION_COUNT = 77;
 export const GAS_USED_1 = 200000;
@@ -36,7 +78,7 @@ export const CONTRACT_QUERY =
 export const LOG_QUERY =
   'contracts/results/logs?timestamp=gte:1713966020.010306294&timestamp=lte:1713966021.974483904&limit=100&order=asc';
 
-export const DEFAULT_BLOCK = {
+export const DEFAULT_BLOCK: MirrorNodeBlockFixture = {
   count: BLOCK_TRANSACTION_COUNT,
   hapi_version: '0.28.1',
   hash: BLOCK_HASH,
@@ -55,7 +97,7 @@ export const DEFAULT_BLOCK = {
 // Synthetic transaction test data
 export const SYNTHETIC_TX_HASH = '0x1b1aaac9ee7b1ad9f95651aeec8d3beb80bb0197d01234a85a643e2ea02a55a5';
 export const TRANSFER_EVENT_SIGNATURE = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
-export const SYNTHETIC_LOG = {
+export const SYNTHETIC_LOG: MirrorNodeContractLog = {
   address: '0x00000000000000000000000000000000006390e6',
   bloom: '0x00',
   contract_id: '0.0.6525158',
@@ -68,13 +110,12 @@ export const SYNTHETIC_LOG = {
   ],
   block_hash: BLOCK_HASH,
   block_number: BLOCK_NUMBER,
-  root_contract_id: '0.0.6525158',
   timestamp: `${BLOCK_TIMESTAMP}.060890949`,
   transaction_hash: SYNTHETIC_TX_HASH,
   transaction_index: BLOCK_TRANSACTION_COUNT,
 };
 
-export const DEFAULT_NETWORK_FEES = {
+export const DEFAULT_NETWORK_FEES: INetworkFees = {
   fees: [
     {
       gas: 77,
@@ -91,7 +132,7 @@ export const DEFAULT_NETWORK_FEES = {
   ],
   timestamp: '1653644164.591111113',
 };
-export const CONTRACT_RESULT_MOCK = {
+export const CONTRACT_RESULT_MOCK: MirrorNodeContractResultDetails = {
   address: '0x67d8d32e9bf1a9968a5ff53b87d777aa8ebbee69',
   amount: 20,
   bloom:
@@ -122,6 +163,11 @@ export const CONTRACT_RESULT_MOCK = {
   s: '0x3897a5ce2ace1f242d9c989cd9c163d79760af4266f3bf2e69ee288bcffb211a',
   v: 1,
   nonce: 9,
+  access_list: null,
+  max_fee_per_gas: null,
+  max_priority_fee_per_gas: null,
+  type: null,
+  gas_consumed: 0,
 };
 
 export const CONTRACT_CALL_DATA = '0xef641f44';
@@ -183,7 +229,7 @@ export const DEF_BALANCE = 99960581137;
 export const CONTRACT_ID_1 = '0.0.1375';
 export const CONTRACT_ID_2 = '0.0.1374';
 export const DEF_HEX_BALANCE = numberTo0x(BigInt(DEF_BALANCE) * TINYBAR_TO_WEIBAR_COEF_BIGINT);
-export const BLOCK_ZERO = {
+export const BLOCK_ZERO: MirrorNodeBlockFixture = {
   count: 5,
   hapi_version: '0.28.1',
   hash: '0x4a7eed88145253eca01a6b5995865b68b041923772d0e504d2ae5fbbf559b68b397adfce5c52f4fa8acec860e6fbc395',
@@ -198,21 +244,10 @@ export const BLOCK_ZERO = {
   gas_used: 0,
   logs_bloom: '0x',
 };
-export const DEFAULT_CONTRACT = {
-  admin_key: null,
-  auto_renew_account: null,
-  auto_renew_period: 7776000,
+export const DEFAULT_CONTRACT: MirrorNodeContractFixture = {
   contract_id: '0.0.1052',
   created_timestamp: '1659622477.294172233',
-  deleted: false,
-  evm_address: null,
-  expiration_timestamp: null,
-  file_id: '0.0.1051',
-  max_automatic_token_associations: 0,
-  memo: '',
-  obtainer_id: null,
-  permanent_removal: null,
-  proxy_account_id: null,
+  evm_address: CONTRACT_ADDRESS_1,
   timestamp: {
     from: '1659622477.294172233',
     to: null,
@@ -220,18 +255,17 @@ export const DEFAULT_CONTRACT = {
   bytecode: '0x123456',
   runtime_bytecode: MIRROR_NODE_DEPLOYED_BYTECODE,
 };
-export const DEFAULT_CONTRACT_2 = {
+export const DEFAULT_CONTRACT_2: MirrorNodeContractFixture = {
   ...DEFAULT_CONTRACT,
-  address: CONTRACT_ADDRESS_2,
   contract_id: CONTRACT_ID_2,
 };
-export const DEFAULT_CONTRACT_STATE_EMPTY_ARRAY = {
+export const DEFAULT_CONTRACT_STATE_EMPTY_ARRAY: IContractStatePage = {
   state: [],
   links: {
     next: null,
   },
 };
-export const OLDER_BLOCK = {
+export const OLDER_BLOCK: MirrorNodeBlockFixture = {
   count: BLOCK_TRANSACTION_COUNT,
   hapi_version: '0.28.1',
   hash: BLOCK_HASH,
@@ -246,7 +280,7 @@ export const OLDER_BLOCK = {
   gas_used: GAS_USED_1 + GAS_USED_2,
   logs_bloom: '0x',
 };
-export const MOST_RECENT_BLOCK = {
+export const MOST_RECENT_BLOCK: MirrorNodeBlocksPage = {
   blocks: [
     {
       count: 8,
@@ -267,7 +301,7 @@ export const MOST_RECENT_BLOCK = {
   ],
 };
 
-export const LATEST_BLOCK_RESPONSE = {
+export const LATEST_BLOCK_RESPONSE: MirrorNodeBlocksPage = {
   blocks: [
     {
       count: 4224,
@@ -291,7 +325,7 @@ export const LATEST_BLOCK_RESPONSE = {
   },
 };
 
-export const LOGS_RESPONSE_MOCK = {
+export const LOGS_RESPONSE_MOCK: MirrorNodeLogsPageFixture = {
   logs: [
     {
       address: '0x000000000000000000000000000000000006f89a',
@@ -306,7 +340,6 @@ export const LOGS_RESPONSE_MOCK = {
       ],
       block_hash: '0xd7ccab6cdbdaa68815016b4c4e9b1c43a84f312c85db8a34ef22f721f744bc37efab2cc95b7593d182682aa542cbb5fc',
       block_number: 62970125,
-      root_contract_id: '0.0.456858',
       timestamp: '1713966020.226506003',
       transaction_hash: '0x9de8631f0b7a720d86ea798c544225c93ae22e4b43d6e7aed62b15f98f1a5095',
       transaction_index: 377,
@@ -326,7 +359,6 @@ export const LOGS_RESPONSE_MOCK = {
       ],
       block_hash: '0xd7ccab6cdbdaa68815016b4c4e9b1c43a84f312c85db8a34ef22f721f744bc37efab2cc95b7593d182682aa542cbb5fc',
       block_number: 62970125,
-      root_contract_id: '0.0.4568290',
       timestamp: '1713966021.843572355',
       transaction_hash: '0x17bba5b747f392d216e4dd955f09acbf9b78383624a99110b86696c5daba32a1',
       transaction_index: 3168,
@@ -346,7 +378,6 @@ export const LOGS_RESPONSE_MOCK = {
       ],
       block_hash: '0xd7ccab6cdbdaa68815016b4c4e9b1c43a84f312c85db8a34ef22f721f744bc37efab2cc95b7593d182682aa542cbb5fc',
       block_number: 62970125,
-      root_contract_id: '0.0.4568290',
       timestamp: '1713966021.843572355',
       transaction_hash: '0x17bba5b747f392d216e4dd955f09acbf9b78383624a99110b86696c5daba32a1',
       transaction_index: 3168,
@@ -357,7 +388,7 @@ export const LOGS_RESPONSE_MOCK = {
   },
 };
 
-export const CONTRACT_RESPONSE_MOCK = [
+export const CONTRACT_RESPONSE_MOCK: MirrorNodeContractResultFixture[] = [
   {
     address: '0x00000000000000000000000000000000002e7a5d',
     amount: 0,
@@ -433,7 +464,7 @@ export const CONTRACT_RESPONSE_MOCK = [
   },
 ];
 
-export const BLOCK_WITH_SYN_TXN = {
+export const BLOCK_WITH_SYN_TXN: MirrorNodeBlock = {
   count: 3388,
   hapi_version: '0.47.0',
   hash: '0xd7ccab6cdbdaa68815016b4c4e9b1c43a84f312c85db8a34ef22f721f744bc37efab2cc95b7593d182682aa542cbb5fc',
@@ -450,7 +481,7 @@ export const BLOCK_WITH_SYN_TXN = {
     '0x0000801000001000008010000200000000000000000000014010200000a00000002000000000010000000010000000000000000004080000020000000000408000006000000000000000000802000000000100000000400000000000800000000000000002040000000000000120000000000000000400000000001000020008000040000a000000000920000000001000008000000400000000200000000000404000000000200000120008000000000200000000008000000000010000000000880003000000200040480000000000000200000424000000000420000000000002080000040006001100000100000280000000000042000000000000000000',
 };
 
-export const DEFAULT_OLDER_CONTRACT_STATE = {
+export const DEFAULT_OLDER_CONTRACT_STATE: IContractStatePage = {
   state: [
     {
       address: CONTRACT_ADDRESS_1,
@@ -461,9 +492,14 @@ export const DEFAULT_OLDER_CONTRACT_STATE = {
     },
   ],
 };
-export const DEFAULT_CONTRACT_RES_REVERT = {
+export const DEFAULT_CONTRACT_RES_REVERT: Omit<MirrorNodeContractResultsPage, 'results'> & {
+  results: MirrorNodeContractResultFixture[];
+} = {
   results: [
     {
+      access_list: null,
+      address: null,
+      gas_consumed: 0,
       amount: 0,
       bloom:
         '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -501,7 +537,7 @@ export const DEFAULT_CONTRACT_RES_REVERT = {
     next: null,
   },
 };
-export const DEFAULT_CURRENT_CONTRACT_STATE = {
+export const DEFAULT_CURRENT_CONTRACT_STATE: IContractStatePage = {
   state: [
     {
       address: CONTRACT_ADDRESS_1,
@@ -512,22 +548,10 @@ export const DEFAULT_CURRENT_CONTRACT_STATE = {
     },
   ],
 };
-export const DEFAULT_CONTRACT_3_EMPTY_BYTECODE = {
-  address: CONTRACT_ADDRESS_2,
+export const DEFAULT_CONTRACT_3_EMPTY_BYTECODE: MirrorNodeContractFixture = {
   contract_id: CONTRACT_ID_2,
-  admin_key: null,
-  auto_renew_account: null,
-  auto_renew_period: 7776000,
   created_timestamp: '1659622477.294172233',
-  deleted: false,
-  evm_address: null,
-  expiration_timestamp: null,
-  file_id: '0.0.1051',
-  max_automatic_token_associations: 0,
-  memo: '',
-  obtainer_id: null,
-  permanent_removal: null,
-  proxy_account_id: null,
+  evm_address: CONTRACT_ADDRESS_1,
   timestamp: {
     from: '1659622477.294172233',
     to: null,
@@ -555,7 +579,7 @@ export const DEFAULT_NULL_LOG_TOPICS = [
   null,
 ];
 export const LOG_BLOOM_4 = '0x4444';
-export const DEFAULT_LOGS_4 = [
+export const DEFAULT_LOGS_4: MirrorNodeContractLog[] = [
   {
     address: '0x67D8d32E9Bf1a9968a5ff53B87d777Aa8EBBEe69',
     bloom: LOG_BLOOM_4,
@@ -563,7 +587,6 @@ export const DEFAULT_LOGS_4 = [
     data: '0x',
     index: 0,
     topics: DEFAULT_LOG_TOPICS_1,
-    root_contract_id: '0.0.34806097',
     timestamp: CONTRACT_TIMESTAMP_3,
     block_hash: BLOCK_HASH_3,
     block_number: BLOCK_NUMBER_3,
@@ -571,7 +594,7 @@ export const DEFAULT_LOGS_4 = [
     transaction_index: 1,
   },
 ];
-export const DEFAULT_LOGS_3 = [
+export const DEFAULT_LOGS_3: MirrorNodeContractLog[] = [
   {
     address: '0x0000000000000000000000000000000002131951',
     bloom: LOG_BLOOM_4,
@@ -579,7 +602,6 @@ export const DEFAULT_LOGS_3 = [
     data: '0x',
     index: 0,
     topics: [],
-    root_contract_id: '0.0.34806097',
     timestamp: CONTRACT_TIMESTAMP_3,
     block_hash: BLOCK_HASH_3,
     block_number: BLOCK_NUMBER_3,
@@ -588,16 +610,16 @@ export const DEFAULT_LOGS_3 = [
   },
 ];
 export const DEFAULT_LOGS_LIST = defaultLogs1.concat(defaultLogs2).concat(defaultLogs3);
-export const EMPTY_LOGS_RESPONSE = {
+export const EMPTY_LOGS_RESPONSE: MirrorNodeLogsPageFixture = {
   logs: [],
   links: {
     next: null,
   },
 };
-export const DEFAULT_LOGS = {
+export const DEFAULT_LOGS: Pick<MirrorNodeLogsPageFixture, 'logs'> = {
   logs: DEFAULT_LOGS_LIST,
 };
-export const DEFAULT_ETH_GET_BLOCK_BY_LOGS = {
+export const DEFAULT_ETH_GET_BLOCK_BY_LOGS: Pick<MirrorNodeLogsPageFixture, 'logs'> = {
   logs: [DEFAULT_LOGS.logs[0], DEFAULT_LOGS.logs[1]],
 };
 
@@ -630,7 +652,7 @@ export const BLOCK_BY_HASH_FROM_RELAY = {
 export const CONTRACT_EVM_ADDRESS = '0xd8db0b1dbf8ba6721ef5256ad5fe07d72d1d04b9';
 export const DEFAULT_TX_HASH = '0x4a563af33c4871b51a8b108aa2fe1dd5280a30dfb7236170ae5e5e7957eb6392';
 const DEFAULT_TRANSACTION_VALUE = nanOrNumberTo0x(defaultDetailedContractResultByHash.amount);
-export const DEFAULT_TRANSACTION = {
+export const DEFAULT_TRANSACTION: ExpectedTransaction = {
   accessList: [],
   blockHash: '0xd693b532a80fed6392b428604171fb32fdbf953728a3a7ecc7d4062b1652c042',
   blockNumber: '0x11',
@@ -651,7 +673,7 @@ export const DEFAULT_TRANSACTION = {
   v: 1,
   value: DEFAULT_TRANSACTION_VALUE,
 };
-export const DEFAULT_AUTHORIZATION_LIST = [
+export const DEFAULT_AUTHORIZATION_LIST: AuthorizationListEntry[] = [
   {
     s: '0xd693b532a80fed6392b428604171fb32fdbf953728a3a7ecc7d4062b1652c042',
     r: '0x24e9c602ac800b983b035700a14b23f78a253ab762deab5dc27e3555a750b354',
@@ -661,7 +683,7 @@ export const DEFAULT_AUTHORIZATION_LIST = [
     nonce: '0x0',
   },
 ];
-export const DEFAULT_MIRROR_NODE_AUTHORIZATION_LIST = [
+export const DEFAULT_MIRROR_NODE_AUTHORIZATION_LIST: MirrorNodeAuthorizationListEntryFixture[] = [
   {
     s: '0xd693b532a80fed6392b428604171fb32fdbf953728a3a7ecc7d4062b1652c042',
     r: '0x24e9c602ac800b983b035700a14b23f78a253ab762deab5dc27e3555a750b354',
@@ -671,7 +693,7 @@ export const DEFAULT_MIRROR_NODE_AUTHORIZATION_LIST = [
     nonce: 0,
   },
 ];
-export const DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH = {
+export const DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH: MirrorNodeContractResultDetails = {
   address: '0xd8db0b1dbf8ba6721ef5256ad5fe07d72d1d04b9',
   amount: 2000000000,
   bloom:
@@ -723,8 +745,10 @@ export const DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH = {
   type: 2,
   v: 1,
   nonce: 1,
+  failed_initcode: null,
+  gas_consumed: 0,
 };
-export const DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH_REVERTED = {
+export const DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH_REVERTED: MirrorNodeContractResultDetails = {
   ...DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH,
   ...{
     result: 'CONTRACT_REVERT_EXECUTED',
@@ -746,32 +770,20 @@ export const contractByEvmAddress = (evmAddress: string): string => `contracts/$
 export const CONTRACTS_RESULTS_BLOCK_NUMBER_URL = `contracts/results?block.number=${DEFAULT_BLOCK.number}&limit=100&order=asc&hbar=false`;
 export const CONTRACT_RESULTS_LOGS_WITH_FILTER_URL_2 = `contracts/results/logs?timestamp=lte:${DEFAULT_BLOCK.timestamp.to}&timestamp=gte:${DEFAULT_BLOCK.timestamp.from}&limit=100&order=asc`;
 
-export const MOCK_ACCOUNT_WITHOUT_TRANSACTIONS = {
+export const MOCK_ACCOUNT_WITHOUT_TRANSACTIONS: IAccountInfo = {
   account: '0.0.1367',
   alias: null,
-  auto_renew_period: 105825166,
   balance: {
     balance: 350074689935,
     timestamp: '1722499895.340270625',
     tokens: [],
   },
   created_timestamp: '1706812520.644859499',
-  decline_reward: false,
   deleted: false,
   ethereum_nonce: 0,
   evm_address: LONG_ZERO_ADDRESS,
-  expiry_timestamp: '1812637686.644859499',
-  key: {
-    _type: 'ED25519',
-    key: 'e06b22e0966108fa5d63fc6ae53f9824319b891cd4d6050dbf2b242be7e13344',
-  },
-  max_automatic_token_associations: 0,
   memo: '',
-  pending_reward: 0,
   receiver_sig_required: false,
-  staked_account_id: null,
-  staked_node_id: null,
-  stake_period_start: null,
   transactions: [],
   links: {
     next: null,
@@ -779,31 +791,32 @@ export const MOCK_ACCOUNT_WITHOUT_TRANSACTIONS = {
 };
 
 //responce objects
-export const MOCK_BLOCK_NUMBER_1000_RES = {
+export const MOCK_BLOCK_NUMBER_1000_RES: { blocks: Pick<MirrorNodeBlock, 'number'>[] } = {
   blocks: [
     {
       number: 10000,
     },
   ],
 };
-export const MOCK_BALANCE_RES = {
+export const MOCK_BALANCE_RES: IAccountInfo & { balance: IAccountBalance } = {
   account: CONTRACT_ADDRESS_1,
+  alias: null,
   balance: {
     balance: DEF_BALANCE,
   },
 };
-export const NOT_FOUND_RES = {
+export const NOT_FOUND_RES: MirrorNodeErrorFixture = {
   _status: {
     messages: [{ message: 'Not found' }],
   },
 };
-export const BLOCKS_RES = {
+export const BLOCKS_RES: { blocks: Pick<MirrorNodeBlock, 'number'>[] } = {
   blocks: [{ number: 3735929055 }],
 };
-export const DEFAULT_BLOCKS_RES = {
+export const DEFAULT_BLOCKS_RES: Omit<MirrorNodeBlocksPage, 'blocks'> & { blocks: MirrorNodeBlockFixture[] } = {
   blocks: [DEFAULT_BLOCK],
 };
-export const MOCK_BLOCKS_FOR_BALANCE_RES = {
+export const MOCK_BLOCKS_FOR_BALANCE_RES: { blocks: Pick<MirrorNodeBlock, 'number' | 'timestamp'>[] } = {
   blocks: [
     {
       number: 10000,
@@ -814,31 +827,31 @@ export const MOCK_BLOCKS_FOR_BALANCE_RES = {
     },
   ],
 };
-export const NO_SUCH_BLOCK_EXISTS_RES = {
+export const NO_SUCH_BLOCK_EXISTS_RES: MirrorNodeErrorFixture = {
   _status: {
     messages: [{ message: 'No such block exists' }],
   },
 };
-export const BLOCK_NOT_FOUND_RES = {
+export const BLOCK_NOT_FOUND_RES: MirrorNodeErrorFixture = {
   _status: {
     messages: [{ message: 'Block not found' }],
   },
 };
-export const LINKS_NEXT_RES = {
+export const LINKS_NEXT_RES: MirrorNodeContractResultsPage = {
   results: [],
   links: { next: CONTRACTS_RESULTS_NEXT_URL },
 };
-export const NO_SUCH_CONTRACT_RESULT = {
+export const NO_SUCH_CONTRACT_RESULT: MirrorNodeErrorFixture = {
   _status: {
     messages: [{ message: 'No such contract result exists' }],
   },
 };
-export const DETAILD_CONTRACT_RESULT_NOT_FOUND = {
+export const DETAILD_CONTRACT_RESULT_NOT_FOUND: MirrorNodeErrorFixture = {
   _status: {
     messages: [{ message: 'No correlating transaction' }],
   },
 };
-export const EMPTY_RES = {
+export const EMPTY_RES: Pick<MirrorNodeContractResultsPage, 'results'> = {
   results: [],
 };
 export const DEFAULT_BLOCK_RECEIPTS_ROOT_HASH = '0x41542e0787e2d9004e4ef54714c7b0fbf800c0ca921fb7a06917eeda28c3abf5';

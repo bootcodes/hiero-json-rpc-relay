@@ -11,7 +11,7 @@ import { type ITransactionReceipt } from '../../src/relay/lib/types';
 
 chai.use(chaiAsPromised);
 
-interface ExpectedTransaction {
+export interface ExpectedTransaction {
   accessList: unknown[];
   blockHash: string;
   blockNumber: string;
