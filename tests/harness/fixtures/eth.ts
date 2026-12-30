@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { ConfigService } from '../../../../src/config-service/services';
-import { nanOrNumberTo0x, numberTo0x } from '../../../../src/relay/formatters';
-import constants from '../../../../src/relay/lib/constants';
-import type { AuthorizationListEntry } from '../../../../src/relay/lib/model';
+import { ConfigService } from '../../../src/config-service/services';
+import { nanOrNumberTo0x, numberTo0x } from '../../../src/relay/formatters';
+import constants from '../../../src/relay/lib/constants';
+import type { AuthorizationListEntry } from '../../../src/relay/lib/model';
 import type {
   IAccountBalance,
   IAccountInfo,
@@ -17,9 +17,9 @@ import type {
   MirrorNodeContractResult,
   MirrorNodeContractResultDetails,
   MirrorNodeContractResultsPage,
-} from '../../../../src/relay/lib/types/mirrorNode';
-import type { ExpectedTransaction } from '../../../harness/assertions/relayAssertions';
-import { toHex } from '../../../harness/builders/primitives';
+} from '../../../src/relay/lib/types/mirrorNode';
+import type { ExpectedTransaction } from '../assertions/relayAssertions';
+import { toHex } from '../builders/primitives';
 import {
   defaultDetailedContractResultByHash,
   defaultEvmAddress,
@@ -28,7 +28,7 @@ import {
   defaultLogs3,
   LONG_ZERO_ADDRESS,
   mockData,
-} from '../../helpers';
+} from './defaults';
 
 // Mirror Node v0.167.1 OpenAPI marks these fields nullable, but the src types do not. The fixtures keep the
 // real nulls; drop these aliases once the src types are fixed against the Mirror Node contract suite.
@@ -856,3 +856,18 @@ export const EMPTY_RES: Pick<MirrorNodeContractResultsPage, 'results'> = {
 };
 export const DEFAULT_BLOCK_RECEIPTS_ROOT_HASH = '0x41542e0787e2d9004e4ef54714c7b0fbf800c0ca921fb7a06917eeda28c3abf5';
 //
+
+// SPDX-License-Identifier: Apache-2.0
+
+export function contractResultsByNumberByIndexURL(number: number, index: number): string {
+  return `contracts/results?block.number=${number}&transaction.index=${index}&limit=100&order=asc&hbar=false`;
+}
+
+export function contractResultsByHashByIndexURL(hash: string, index: number): string {
+  return `contracts/results?block.hash=${hash}&transaction.index=${index}&limit=100&order=asc&hbar=false`;
+}
+
+export function balancesByAccountIdByTimestampURL(id: string, timestamp?: string): string {
+  const timestampQuery = timestamp ? `&timestamp=${timestamp}` : '';
+  return `balances?account.id=${id}${timestampQuery}`;
+}

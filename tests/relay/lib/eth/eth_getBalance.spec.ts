@@ -15,8 +15,6 @@ import { type AccountService, type CommonService } from '../../../../src/relay/l
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { buildCryptoTransferTransaction } from '../../../harness/builders/mirrorNodeRecords';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import {
   BLOCK_TIMESTAMP,
   BLOCK_ZERO,
@@ -32,8 +30,10 @@ import {
   MOCK_BLOCKS_FOR_BALANCE_RES,
   NOT_FOUND_RES,
   TINYBAR_TO_WEIBAR_COEF_BIGINT,
-} from './eth-config';
-import { balancesByAccountIdByTimestampURL } from './eth-helpers';
+} from '../../../harness/fixtures/eth';
+import { balancesByAccountIdByTimestampURL } from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 
 use(chaiAsPromised);
 

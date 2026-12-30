@@ -5,7 +5,7 @@ import { ethers } from 'ethers';
 
 import { ConfigService } from '../../src/config-service/services';
 import { numberTo0x } from '../../src/relay/formatters';
-import { GAS_LIMIT, ONE_TINYBAR_IN_WEI_HEX } from '../relay/lib/eth/eth-config';
+import { GAS_LIMIT, ONE_TINYBAR_IN_WEI_HEX } from '../harness/fixtures/eth';
 import type MirrorClient from '../server/clients/mirrorClient';
 import type RelayClient from '../server/clients/relayClient';
 import DeployerContractJson from '../server/contracts/Deployer.json';

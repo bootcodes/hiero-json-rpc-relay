@@ -9,7 +9,6 @@ import constants from '../../../../src/relay/lib/constants';
 import { CommonService } from '../../../../src/relay/lib/services';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import {
   BLOCK_TS_AT_OR_AFTER_ACCOUNT,
   CONTRACT_ADDRESS_1,
@@ -23,7 +22,8 @@ import {
   HTS_TOKEN_ADDRESS,
   MIRROR_NODE_DEPLOYED_BYTECODE,
   NO_TRANSACTIONS,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 
 use(chaiAsPromised);
 

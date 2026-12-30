@@ -34,16 +34,16 @@ import {
 } from '../../../../src/relay/lib/validators';
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { MIRROR_NODE_BLACKLISTED_ADDRESS, mockData } from '../../helpers';
+import { MIRROR_NODE_BLACKLISTED_ADDRESS, mockData } from '../../../harness/fixtures/defaults';
 import {
   ACCOUNT_ADDRESS_1,
   DEFAULT_NETWORK_FEES,
   NO_TRANSACTIONS,
   ONE_TINYBAR_IN_WEI_HEX,
   RECEIVER_ADDRESS,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
 use(chaiAsPromised);
 

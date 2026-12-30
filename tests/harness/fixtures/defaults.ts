@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { numberTo0x } from '../../src/relay/formatters';
+import { numberTo0x } from '../../../src/relay/formatters';
 
 const mockData = {
   accountEvmAddress: '0x00000000000000000000000000000000000003f6',

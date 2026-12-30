@@ -9,9 +9,14 @@ import { RpcMethodDispatcher } from '../../../../src/relay/lib/dispatcher/rpcMet
 import { registerRpcMethods } from '../../../../src/relay/lib/services/registryService/rpcMethodRegistryService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import {
+  CONTRACT_ADDRESS_1,
+  DEFAULT_CONTRACT,
+  DEFAULT_NETWORK_FEES,
+  MOCK_BALANCE_RES,
+} from '../../../harness/fixtures/eth';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { mockWorkersPool } from '../../../harness/stubs/workersPool';
-import { CONTRACT_ADDRESS_1, DEFAULT_CONTRACT, DEFAULT_NETWORK_FEES, MOCK_BALANCE_RES } from './eth-config';
 
 describe('@ethBlockParamObject EIP-1898 block identifier objects', async function () {
   this.timeout(10000);

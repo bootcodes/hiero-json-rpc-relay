@@ -22,15 +22,12 @@ import {
   expectLogData4,
 } from '../../../harness/assertions/logs';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
   defaultDetailedContractResults3,
   defaultEvmAddress,
-} from '../../helpers';
+} from '../../../harness/fixtures/defaults';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER_2,
@@ -52,7 +49,10 @@ import {
   DEFAULT_NETWORK_FEES,
   DEFAULT_NULL_LOG_TOPICS,
   NOT_FOUND_RES,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 
 use(chaiAsPromised);
 

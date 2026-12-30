@@ -9,8 +9,8 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { toHex } from '../../../harness/builders/primitives';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { DEFAULT_NETWORK_FEES, NOT_FOUND_RES } from '../../../harness/fixtures/eth';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { DEFAULT_NETWORK_FEES, NOT_FOUND_RES } from './eth-config';
 
 use(chaiAsPromised);
 

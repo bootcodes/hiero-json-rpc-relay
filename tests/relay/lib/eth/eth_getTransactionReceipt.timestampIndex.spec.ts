@@ -5,8 +5,8 @@ import chaiAsPromised from 'chai-as-promised';
 import sinon from 'sinon';
 
 import { RequestDetails } from '../../../../src/relay/lib/types';
+import { EMPTY_LOGS_RESPONSE } from '../../../harness/fixtures/eth';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { EMPTY_LOGS_RESPONSE } from './eth-config';
 
 chai.use(chaiAsPromised);
 

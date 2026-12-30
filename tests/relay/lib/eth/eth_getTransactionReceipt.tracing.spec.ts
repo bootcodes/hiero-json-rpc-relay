@@ -7,9 +7,9 @@ import chaiAsPromised from 'chai-as-promised';
 import { JsonRpcError } from '../../../../src/relay/lib/errors/JsonRpcError';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
+import { defaultDetailedContractResultByHash } from '../../../harness/fixtures/defaults';
+import { EMPTY_LOGS_RESPONSE } from '../../../harness/fixtures/eth';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { defaultDetailedContractResultByHash } from '../../helpers';
-import { EMPTY_LOGS_RESPONSE } from './eth-config';
 
 chai.use(chaiAsPromised);
 

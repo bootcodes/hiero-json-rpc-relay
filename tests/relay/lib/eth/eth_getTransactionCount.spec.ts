@@ -18,10 +18,10 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import { type TransactionPoolService } from '../../../../src/relay/lib/types/transactionPool';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
+import { defaultDetailedContractResults, mockData } from '../../../harness/fixtures/defaults';
+import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from '../../../harness/fixtures/eth';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { defaultDetailedContractResults, mockData } from '../../helpers';
-import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from './eth-config';
 
 use(chaiAsPromised);
 

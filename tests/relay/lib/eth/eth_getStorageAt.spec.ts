@@ -15,9 +15,7 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { defaultDetailedContractResults } from '../../helpers';
+import { defaultDetailedContractResults } from '../../../harness/fixtures/defaults';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,
@@ -31,7 +29,9 @@ import {
   DETAILD_CONTRACT_RESULT_NOT_FOUND,
   MOST_RECENT_BLOCK,
   OLDER_BLOCK,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
 use(chaiAsPromised);
 

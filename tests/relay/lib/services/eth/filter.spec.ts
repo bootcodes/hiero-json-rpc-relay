@@ -19,8 +19,8 @@ import { RequestDetails } from '../../../../../src/relay/lib/types';
 import RelayAssertions from '../../../../harness/assertions/relayAssertions';
 import { toHex } from '../../../../harness/builders/primitives';
 import { withOverriddenEnvsInMochaTest } from '../../../../harness/env/overrideEnvs';
+import { defaultBlock, defaultEvmAddress, defaultLogs1, defaultLogTopics } from '../../../../harness/fixtures/defaults';
 import { mockWorkersPool } from '../../../../harness/stubs/workersPool';
-import { defaultBlock, defaultEvmAddress, defaultLogs1, defaultLogTopics } from '../../../helpers';
 
 const logger = pino({ level: 'silent' });
 const registry = new Registry();

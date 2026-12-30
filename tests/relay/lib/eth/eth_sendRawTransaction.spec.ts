@@ -41,15 +41,15 @@ import { Utils } from '../../../../src/relay/utils';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { signTransaction } from '../../../harness/builders/signedTransaction';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import {
   ACCOUNT_ADDRESS_1,
   CONTRACT_RESPONSE_MOCK,
   DEFAULT_NETWORK_FEES,
   MAX_GAS_LIMIT_HEX,
   NO_TRANSACTIONS,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
 use(chaiAsPromised);
 

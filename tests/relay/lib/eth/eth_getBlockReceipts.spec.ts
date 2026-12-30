@@ -13,11 +13,12 @@ import { type CommonService } from '../../../../src/relay/lib/services';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
-import { assertExists } from '../../../helpers/typeAssertions';
-import { contractHash3, defaultContractResults, defaultContractResultsOnlyHash2, defaultLogs1 } from '../../helpers';
+import {
+  contractHash3,
+  defaultContractResults,
+  defaultContractResultsOnlyHash2,
+  defaultLogs1,
+} from '../../../harness/fixtures/defaults';
 import {
   ACCOUNT_ADDRESS_1,
   BLOCK_HASH,
@@ -33,7 +34,11 @@ import {
   DEFAULT_NETWORK_FEES,
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { assertExists } from '../../../helpers/typeAssertions';
 
 use(chaiAsPromised);
 

@@ -7,7 +7,7 @@ import { ethers } from 'ethers';
 import { ConfigService } from '../../src/config-service/services';
 import { predefined } from '../../src/relay';
 import { numberTo0x } from '../../src/relay/formatters';
-import { ONE_TINYBAR_IN_WEI_HEX } from '../relay/lib/eth/eth-config';
+import { ONE_TINYBAR_IN_WEI_HEX } from '../harness/fixtures/eth';
 import type MirrorClient from '../server/clients/mirrorClient';
 import type RelayClient from '../server/clients/relayClient';
 import type ServicesClient from '../server/clients/servicesClient';

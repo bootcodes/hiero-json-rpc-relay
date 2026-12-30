@@ -7,8 +7,6 @@ import sinon from 'sinon';
 import { numberTo0x } from '../../../../src/relay/formatters';
 import { SDKClient } from '../../../../src/relay/lib/clients';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import {
   BLOCK_NUMBER,
   BLOCK_TRANSACTION_COUNT,
@@ -17,7 +15,9 @@ import {
   DEFAULT_BLOCKS_RES,
   DEFAULT_NETWORK_FEES,
   NO_SUCH_BLOCK_EXISTS_RES,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
 use(chaiAsPromised);
 

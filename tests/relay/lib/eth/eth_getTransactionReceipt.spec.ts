@@ -12,8 +12,7 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import { requestAbortReason } from '../../../../src/relay/lib/utils/requestAbort';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { defaultErrorMessageHex } from '../../helpers';
+import { defaultErrorMessageHex } from '../../../harness/fixtures/defaults';
 import {
   BLOCK_HASH,
   BLOCK_NUMBER,
@@ -22,7 +21,8 @@ import {
   EMPTY_LOGS_RESPONSE,
   GAS_USED_1,
   GAS_USED_2,
-} from './eth-config';
+} from '../../../harness/fixtures/eth';
+import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 
 use(chaiAsPromised);
 

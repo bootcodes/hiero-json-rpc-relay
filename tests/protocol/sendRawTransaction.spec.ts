@@ -9,7 +9,7 @@ import { predefined } from '../../src/relay';
 import { numberTo0x, prepend0x } from '../../src/relay/formatters';
 import Constants from '../../src/relay/lib/constants';
 import { ConfigServiceTestHelper } from '../config-service/configServiceTestHelper';
-import { ONE_TINYBAR_IN_WEI_HEX } from '../relay/lib/eth/eth-config';
+import { ONE_TINYBAR_IN_WEI_HEX } from '../harness/fixtures/eth';
 import type MirrorClient from '../server/clients/mirrorClient';
 import type RelayClient from '../server/clients/relayClient';
 import type ServicesClient from '../server/clients/servicesClient';

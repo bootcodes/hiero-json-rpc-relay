@@ -10,7 +10,7 @@ import {
   defaultDetailedContractResults2,
   defaultDetailedContractResults3,
   defaultLogs,
-} from '../../relay/helpers';
+} from '../fixtures/defaults';
 
 export interface LogTransactionFixture {
   block_hash: string;

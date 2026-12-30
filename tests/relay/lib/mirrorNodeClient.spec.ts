@@ -33,7 +33,7 @@ import {
 } from '../../../src/relay/lib/types';
 import { random20BytesAddress } from '../../harness/builders/primitives';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { mockData } from '../helpers';
+import { mockData } from '../../harness/fixtures/defaults';
 chai.use(chaiAsPromised);
 
 describe('MirrorNodeClient', async function () {
