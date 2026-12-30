@@ -8,7 +8,6 @@ import sinon, { stub } from 'sinon';
 import { ConfigService } from '../../../../src/config-service/services';
 import { predefined } from '../../../../src/relay';
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { SDKClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import constants from '../../../../src/relay/lib/constants';
 import { type EthImpl } from '../../../../src/relay/lib/eth';
@@ -21,21 +20,15 @@ import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { defaultDetailedContractResults } from '../../../harness/fixtures/contractResults';
 import { DEFAULT_NETWORK_FEES, NO_TRANSACTIONS } from '../../../harness/fixtures/eth';
 import { mockData } from '../../../harness/fixtures/mockData';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 describe('@ethGetTransactionCount eth_getTransactionCount spec', async function () {
   this.timeout(10000);
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
     transactionPoolService,
   }: {
     restMock: MockAdapter;
@@ -43,7 +36,7 @@ describe('@ethGetTransactionCount eth_getTransactionCount spec', async function 
     ethImpl: EthImpl;
     cacheService: ICacheClient;
     transactionPoolService: TransactionPoolService;
-  } = generateEthTestEnv();
+  } = useEthEnv({ stubSdkClient: true });
 
   const requestDetails = new RequestDetails({ requestId: 'eth_getTransactionCountTest', ipAddress: '0.0.0.0' });
   const blockNumber = mockData.blocks.blocks[2].number;
@@ -82,19 +75,6 @@ describe('@ethGetTransactionCount eth_getTransactionCount spec', async function 
       }),
     );
     restMock.onGet(sentResultsPath(MOCK_ACCOUNT_ADDR)).reply(200, sentResults(defaultDetailedContractResults));
-  });
-
-  this.afterEach(async () => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-  });
-
-  this.beforeAll(async () => {
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
   });
 
   it('should return 0x0 nonce for latest block with not found account', async () => {

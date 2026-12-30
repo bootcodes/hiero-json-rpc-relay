@@ -14,8 +14,8 @@ import { TransactionPoolService } from '../../../../src/relay/lib/services/trans
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { DEFAULT_LOGS_3 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
 import { useInMemoryRedisServer } from '../../../harness/lifecycle/redis';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 describe('pending pool confirmation from eth_getTransactionReceipt and eth_getTransactionByHash', function () {
   this.timeout(10000);
@@ -28,7 +28,7 @@ describe('pending pool confirmation from eth_getTransactionReceipt and eth_getTr
     SEND_RAW_TRANSACTION_POLLING_MAX_ATTEMPTS: 1,
   });
 
-  const { restMock, ethImpl, cacheService, transactionPoolService: localTransactionPoolService } = generateEthTestEnv();
+  const { restMock, ethImpl, transactionPoolService: localTransactionPoolService } = useEthEnv();
   const requestDetails = new RequestDetails({ requestId: 'ethPendingPoolConfirmationTest', ipAddress: '0.0.0.0' });
   const transactionService = ethImpl['transactionService'] as TransactionService;
   const accountService = ethImpl['accountService'];
@@ -135,9 +135,7 @@ describe('pending pool confirmation from eth_getTransactionReceipt and eth_getTr
   });
 
   afterEach(async () => {
-    restMock.resetHandlers();
     sandbox.restore();
-    await cacheService.clear();
     await localTransactionPoolService['storage'].removeAll();
   });
 

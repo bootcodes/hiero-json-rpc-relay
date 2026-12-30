@@ -6,7 +6,7 @@ import chaiAsPromised from 'chai-as-promised';
 import sinon from 'sinon';
 
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { type MirrorNodeClient, SDKClient } from '../../../../src/relay/lib/clients';
+import { type MirrorNodeClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import { type EthImpl } from '../../../../src/relay/lib/eth';
 import { type CommonService } from '../../../../src/relay/lib/services';
@@ -32,15 +32,10 @@ import {
 } from '../../../harness/fixtures/eth';
 import { defaultLogs1 } from '../../../harness/fixtures/logs';
 import { contractHash3 } from '../../../harness/fixtures/values';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 import { assertExists } from '../../../helpers/typeAssertions';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 const DEFAULTS: Record<string, unknown> = {
   [CONTRACT_RESULTS_WITH_FILTER_URL_2]: defaultContractResults,
@@ -55,11 +50,8 @@ describe('@ethGetBlockReceipts using MirrorNode', async function () {
   this.timeout(10000);
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
     commonService,
-    mirrorNodeInstance,
   }: {
     restMock: MockAdapter;
     hapiServiceInstance: HAPIService;
@@ -67,26 +59,9 @@ describe('@ethGetBlockReceipts using MirrorNode', async function () {
     cacheService: ICacheClient;
     commonService: CommonService;
     mirrorNodeInstance: MirrorNodeClient;
-  } = generateEthTestEnv(true);
+  } = useEthEnv({ fixedFeeHistory: true, workersPool: true, stubSdkClient: true });
   const results = defaultContractResults.results;
   const requestDetails = new RequestDetails({ requestId: 'eth_getBlockReceiptsTest', ipAddress: '0.0.0.0' });
-
-  before(async () => {
-    await mockWorkersPool(mirrorNodeInstance, commonService, cacheService);
-  });
-
-  this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
-    restMock.reset();
-  });
-
-  this.afterEach(() => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
-  });
 
   function setupStandardResponses(overrides: Partial<Record<string, unknown>> = {}): void {
     Object.entries(DEFAULTS).forEach(([url, body]) => {

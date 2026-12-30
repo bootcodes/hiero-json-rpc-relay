@@ -22,13 +22,13 @@ import {
   GAS_USED_1,
   GAS_USED_2,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
 describe('@ethGetTransactionReceipt eth_getTransactionReceipt tests', async function () {
   this.timeout(10000);
-  const { restMock, ethImpl, cacheService } = generateEthTestEnv();
+  const { restMock, ethImpl, cacheService } = useEthEnv();
   let sandbox: sinon.SinonSandbox;
   const emptyBloom = constants.EMPTY_BLOOM;
 
@@ -132,9 +132,7 @@ describe('@ethGetTransactionReceipt eth_getTransactionReceipt tests', async func
   };
 
   this.afterEach(async () => {
-    restMock.resetHandlers();
     sandbox.restore();
-    await cacheService.clear();
   });
 
   it('returns `null` for non-existent hash', async function () {
