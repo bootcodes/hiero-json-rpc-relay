@@ -18,8 +18,8 @@ import {
   type TxPoolTransactionsByNonce,
 } from '../../../src/relay/lib/txpool';
 import { type PendingTransactionStorage } from '../../../src/relay/lib/types/transactionPool';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 import { assertExists } from '../../helpers/typeAssertions';
-import { asRelayInternals } from '../helpers';
 
 const logger = pino({ level: 'silent' });
 

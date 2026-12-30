@@ -14,14 +14,10 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { type ITransactionReceipt, RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import { assertExists } from '../../../helpers/typeAssertions';
-import {
-  contractHash3,
-  defaultContractResults,
-  defaultContractResultsOnlyHash2,
-  defaultLogs1,
-  mockWorkersPool,
-} from '../../helpers';
+import { contractHash3, defaultContractResults, defaultContractResultsOnlyHash2, defaultLogs1 } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,
   BLOCK_HASH,
@@ -38,7 +34,6 @@ import {
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

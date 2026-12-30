@@ -10,7 +10,7 @@ import sinon from 'sinon';
 
 import { Relay } from '../../../src/relay/lib/relay';
 import manifest from '../../acceptance/domains.json';
-import { asRelayInternals } from '../helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 
 // Every registered RPC method must belong to exactly one acceptance domain, so that every
 // method has a home suite and test impact analysis can map a method to a single CI group.

@@ -18,13 +18,14 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import RelayAssertions from '../../assertions';
 import {
   blockLogsBloom,
   DEFAULT_CONTRACT_RESULTS_BASE_FEE_PER_GAS,
   defaultContractResults,
   defaultDetailedContractResults,
-  mockWorkersPool,
 } from '../../helpers';
 import {
   BASE_FEE_PER_GAS_HEX,
@@ -69,7 +70,6 @@ import {
   NO_SUCH_BLOCK_EXISTS_RES,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

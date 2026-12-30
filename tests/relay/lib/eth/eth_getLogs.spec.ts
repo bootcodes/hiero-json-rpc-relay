@@ -15,6 +15,8 @@ import type HAPIService from '../../../../src/relay/lib/services/hapiService/hap
 import { type IGetLogsParams, RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import {
   defaultDetailedContractResults,
   defaultDetailedContractResults2,
@@ -26,7 +28,6 @@ import {
   expectLogData2,
   expectLogData3,
   expectLogData4,
-  mockWorkersPool,
 } from '../../helpers';
 import {
   BLOCK_HASH,
@@ -50,7 +51,6 @@ import {
   DEFAULT_NULL_LOG_TOPICS,
   NOT_FOUND_RES,
 } from './eth-config';
-import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

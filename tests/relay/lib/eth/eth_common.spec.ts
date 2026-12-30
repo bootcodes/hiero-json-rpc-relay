@@ -9,7 +9,7 @@ import sinon from 'sinon';
 import { ConfigService } from '../../../../src/config-service/services';
 import { Relay } from '../../../../src/relay';
 import { RequestDetails } from '../../../../src/relay/lib/types';
-import { asRelayInternals } from '../../helpers';
+import { asRelayInternals } from '../../../harness/stubs/relayInternals';
 
 use(chaiAsPromised);
 

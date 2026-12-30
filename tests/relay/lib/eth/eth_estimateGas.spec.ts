@@ -35,6 +35,7 @@ import {
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import { MIRROR_NODE_BLACKLISTED_ADDRESS, mockData } from '../../helpers';
 import {
   ACCOUNT_ADDRESS_1,
@@ -43,7 +44,6 @@ import {
   ONE_TINYBAR_IN_WEI_HEX,
   RECEIVER_ADDRESS,
 } from './eth-config';
-import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

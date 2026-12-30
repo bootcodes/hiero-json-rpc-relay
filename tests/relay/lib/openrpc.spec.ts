@@ -37,6 +37,8 @@ import { TxPoolImpl } from '../../../src/relay/lib/txpool';
 import { RequestDetails } from '../../../src/relay/lib/types';
 import { Web3Impl } from '../../../src/relay/lib/web3';
 import { overrideEnvsInMochaDescribe } from '../../harness/env/overrideEnvs';
+import { asSdkClientProvider } from '../../harness/stubs/hapiService';
+import { mockWorkersPool } from '../../harness/stubs/workersPool';
 import {
   blockHash,
   blockNumber,
@@ -62,11 +64,9 @@ import {
   defaultLogTopics,
   defaultNetworkFees,
   defaultTxHash,
-  mockWorkersPool,
   signedTransactionHash,
 } from '../helpers';
 import { CONTRACT_RESULT_MOCK, NOT_FOUND_RES } from './eth/eth-config';
-import { asSdkClientProvider } from './eth/eth-helpers';
 
 // `@open-rpc/schema-utils-js` exports these types only from its internal `build/types`,
 // so derive them from the public `parseOpenRPCDocument` signature instead.

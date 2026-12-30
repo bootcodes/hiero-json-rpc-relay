@@ -18,7 +18,7 @@ import { type RequestDetails } from '../../../src/relay/lib/types';
 import { initializeServer, register } from '../../../src/server/server';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
 import { useInMemoryRedisServer } from '../../harness/lifecycle/redis';
-import { asRelayInternals } from '../../relay/helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 import RelayCalls from '../helpers/constants';
 
 interface RateLimitErrorLike {

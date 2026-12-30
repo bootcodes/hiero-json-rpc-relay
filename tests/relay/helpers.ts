@@ -4,21 +4,13 @@ import { Hbar, HbarUnit } from '@hiero-ledger/sdk';
 import { expect } from 'chai';
 import crypto from 'crypto';
 import { ethers } from 'ethers';
-import type Piscina from 'piscina';
 import * as sinon from 'sinon';
 
-import { ConfigService } from '../../src/config-service/services';
-import { type Eth, type JsonRpcError, type Relay } from '../../src/relay';
+import { type Eth, type JsonRpcError } from '../../src/relay';
 import { numberTo0x, toHash32 } from '../../src/relay/formatters';
-import { type ICacheClient } from '../../src/relay/lib/clients/cache/ICacheClient';
-import { type MirrorNodeClient } from '../../src/relay/lib/clients/mirrorNodeClient';
 import constants from '../../src/relay/lib/constants';
 import { type Log } from '../../src/relay/lib/model';
 import { type ContractService } from '../../src/relay/lib/services/ethService/contractService/ContractService';
-import { type CommonService } from '../../src/relay/lib/services/ethService/ethCommonService/CommonService';
-import { createWorkerContext } from '../../src/relay/lib/services/workersService/workerContext';
-import handleTask, { type WorkerTask } from '../../src/relay/lib/services/workersService/workers';
-import { WorkersPool } from '../../src/relay/lib/services/workersService/WorkersPool';
 import {
   type IContractCallRequest,
   type IGetLogsParams,
@@ -26,15 +18,6 @@ import {
   type MirrorNodeContractLog,
   type RequestDetails,
 } from '../../src/relay/lib/types';
-import { ConfigServiceTestHelper } from '../config-service/configServiceTestHelper';
-
-export interface RelayInternals {
-  ensureOperatorHasBalance(): Promise<void>;
-  waitForMirrorNode(): Promise<void>;
-  populatePreconfiguredSpendingPlans(): Promise<void>;
-}
-
-export const asRelayInternals = (relay: Relay): RelayInternals => relay as unknown as RelayInternals;
 
 // Randomly generated key
 const defaultPrivateKey = '8841e004c6f47af679c91d9282adc62aeb9fabd19cdff6a9da5a358d0613c30a';
@@ -58,25 +41,6 @@ const expectUnsupportedMethod = (result: JsonRpcError): void => {
   expect(result.name).to.be.equal('Method not found');
   expect(result).to.have.property('message');
   expect(result.message).to.be.equal('Unsupported JSON-RPC method');
-};
-
-export const createMockRedisClient = (
-  options: { connectRejects?: boolean; evalRejects?: boolean } = {},
-): { connect: sinon.SinonStub; on: sinon.SinonStub; eval: sinon.SinonStub; quit: sinon.SinonStub } => {
-  const { connectRejects = false, evalRejects = false } = options;
-
-  const connectStub = connectRejects
-    ? sinon.stub().rejects(new Error('Redis connection failed'))
-    : sinon.stub().resolves();
-
-  const evalStub = evalRejects ? sinon.stub().rejects(new Error('Redis operation failed')) : sinon.stub();
-
-  return {
-    connect: connectStub,
-    on: sinon.stub(),
-    eval: evalStub,
-    quit: sinon.stub(),
-  };
 };
 
 const expectedError = (): void => {
@@ -1134,38 +1098,21 @@ export const verifyResult = async <T>(
   }
 };
 
-export const mockWorkersPool = async (
-  mirrorNodeInstance: MirrorNodeClient,
-  commonService: CommonService,
-  cacheService: ICacheClient,
-): Promise<void> => {
-  const ctx = createWorkerContext(mirrorNodeInstance, cacheService, commonService);
+export const createMockRedisClient = (
+  options: { connectRejects?: boolean; evalRejects?: boolean } = {},
+): { connect: sinon.SinonStub; on: sinon.SinonStub; eval: sinon.SinonStub; quit: sinon.SinonStub } => {
+  const { connectRejects = false, evalRejects = false } = options;
 
-  const pool = WorkersPool as typeof WorkersPool & { _innerRun?: typeof WorkersPool.run };
-  if (!pool['_innerRun']) pool['_innerRun'] = WorkersPool['run'];
+  const connectStub = connectRejects
+    ? sinon.stub().rejects(new Error('Redis connection failed'))
+    : sinon.stub().resolves();
 
-  WorkersPool['run'] = ConfigService.get('WORKERS_POOL_ENABLED')
-    ? pool['_innerRun']!
-    : ((async (options: WorkerTask): Promise<unknown> => {
-        ConfigServiceTestHelper.dynamicOverride('WORKERS_POOL_ENABLED', true);
-        const result = await pool['_innerRun']!(options, mirrorNodeInstance, cacheService);
-        ConfigServiceTestHelper.dynamicOverride('WORKERS_POOL_ENABLED', false);
-        return result;
-      }) as typeof WorkersPool.run);
+  const evalStub = evalRejects ? sinon.stub().rejects(new Error('Redis operation failed')) : sinon.stub();
 
-  WorkersPool['instance'] = {
-    run: async (task: WorkerTask) => {
-      // Simulate the Piscina worker boundary: a real worker runs wrapError(e) with a live
-      // parentPort, serialising the error into new Error(JSON.stringify(e)) before Piscina's
-      // postMessage transports it back to the main thread. We replicate that here so that
-      // unwrapError() receives the same JSON-encoded envelope and can reconstruct typed Error
-      // instances (JsonRpcError, MirrorNodeClientError) from the main-thread module graph,
-      // guaranteeing instanceof checks downstream remain correct.
-      try {
-        return await handleTask(task, ctx);
-      } catch (e) {
-        throw new Error(JSON.stringify(e), { cause: e });
-      }
-    },
-  } as Piscina<WorkerTask, unknown>;
+  return {
+    connect: connectStub,
+    on: sinon.stub(),
+    eval: evalStub,
+    quit: sinon.stub(),
+  };
 };

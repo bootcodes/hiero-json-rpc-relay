@@ -9,7 +9,7 @@ import { DebugImpl } from '../../../../src/relay/lib/debug';
 import { type Log } from '../../../../src/relay/lib/model';
 import { type MirrorNodeBlock, type MirrorNodeContractResult, RequestDetails } from '../../../../src/relay/lib/types';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { mockWorkersPool } from '../../helpers';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 
 describe('debug_getRawReceipts', function () {
   this.timeout(10000);

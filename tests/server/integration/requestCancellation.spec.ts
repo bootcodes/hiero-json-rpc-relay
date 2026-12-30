@@ -17,7 +17,7 @@ import { resetWorkerContext } from '../../../src/relay/lib/services/workersServi
 import { WorkersPool } from '../../../src/relay/lib/services/workersService/WorkersPool';
 import { type RequestDetails } from '../../../src/relay/lib/types';
 import { initializeServer } from '../../../src/server/server';
-import { asRelayInternals } from '../../relay/helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 
 type WorkersPoolTestInternals = {
   _innerRun?: typeof WorkersPool.run;

@@ -15,6 +15,7 @@ import { type Transaction } from '../../../../src/relay/lib/model';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import RelayAssertions from '../../assertions';
 import { defaultContractResults, defaultDetailedContractResults } from '../../helpers';
 import {
@@ -34,7 +35,7 @@ import {
   SYNTHETIC_LOG,
   SYNTHETIC_TX_HASH,
 } from './eth-config';
-import { asSdkClientProvider, contractResultsByNumberByIndexURL } from './eth-helpers';
+import { contractResultsByNumberByIndexURL } from './eth-helpers';
 
 use(chaiAsPromised);
 

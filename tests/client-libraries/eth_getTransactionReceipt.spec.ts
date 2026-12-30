@@ -17,7 +17,7 @@ import { TransactionService } from '../../src/relay/lib/services/ethService/tran
 import { type TransactionTracingService } from '../../src/relay/lib/services/transactionTracingService/transactionTracingService';
 import { type MirrorNodeContractResultDetails } from '../../src/relay/lib/types';
 import { initializeServer } from '../../src/server/server';
-import { type RelayInternals } from '../relay/helpers';
+import { type RelayInternals } from '../harness/stubs/relayInternals';
 
 use(chaiAsPromised);
 

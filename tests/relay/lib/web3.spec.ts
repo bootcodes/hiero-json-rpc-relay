@@ -7,7 +7,7 @@ import { ConfigService } from '../../../src/config-service/services';
 import { Relay } from '../../../src/relay';
 import { Web3Impl } from '../../../src/relay/lib/web3';
 import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { asRelayInternals } from '../helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 
 const web3Impl = new Web3Impl();
 

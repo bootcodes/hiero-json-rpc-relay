@@ -13,7 +13,7 @@ import { MirrorNodeClient } from '../../../src/relay/lib/clients/mirrorNodeClien
 import { MirrorNodeClientError } from '../../../src/relay/lib/errors/MirrorNodeClientError';
 import { TransactionTracingStorageFactory } from '../../../src/relay/lib/services';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { asRelayInternals } from '../helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 
 chai.use(chaiAsPromised);
 

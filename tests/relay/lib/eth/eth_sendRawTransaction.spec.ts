@@ -40,6 +40,7 @@ import { RequestDetails } from '../../../../src/relay/lib/types';
 import { Utils } from '../../../../src/relay/utils';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 import RelayAssertions from '../../assertions';
 import { signTransaction } from '../../helpers';
 import {
@@ -49,7 +50,6 @@ import {
   MAX_GAS_LIMIT_HEX,
   NO_TRANSACTIONS,
 } from './eth-config';
-import { asSdkClientProvider } from './eth-helpers';
 
 use(chaiAsPromised);
 

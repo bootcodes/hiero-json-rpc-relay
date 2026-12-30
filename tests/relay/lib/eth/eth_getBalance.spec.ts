@@ -15,7 +15,8 @@ import { type AccountService, type CommonService } from '../../../../src/relay/l
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { buildCryptoTransferTransaction, mockWorkersPool } from '../../helpers';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { buildCryptoTransferTransaction } from '../../helpers';
 import {
   BLOCK_TIMESTAMP,
   BLOCK_ZERO,

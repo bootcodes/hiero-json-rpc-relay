@@ -10,7 +10,7 @@ import { registerRpcMethods } from '../../../../src/relay/lib/services/registryS
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { mockWorkersPool } from '../../helpers';
+import { mockWorkersPool } from '../../../harness/stubs/workersPool';
 import { CONTRACT_ADDRESS_1, DEFAULT_CONTRACT, DEFAULT_NETWORK_FEES, MOCK_BALANCE_RES } from './eth-config';
 
 describe('@ethBlockParamObject EIP-1898 block identifier objects', async function () {

@@ -7,7 +7,7 @@ import sinon from 'sinon';
 
 import { Relay } from '../../../src/relay/lib/relay';
 import { withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { asRelayInternals } from '../helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
 
 const logger = pino({ level: 'silent' });
 let relay: Relay;

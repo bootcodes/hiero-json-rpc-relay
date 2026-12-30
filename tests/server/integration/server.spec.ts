@@ -33,7 +33,8 @@ import { MeasurableCache } from '../../../src/relay/lib/clients/cache/measurable
 import { REWARD_PERCENTILES_ERROR } from '../../../src/relay/lib/validators/constants';
 import { initializeServer } from '../../../src/server/server';
 import { overrideEnvsInMochaDescribe, withOverriddenEnvsInMochaTest } from '../../harness/env/overrideEnvs';
-import { asRelayInternals, contractAddress1, contractAddress2, contractHash1, contractId1 } from '../../relay/helpers';
+import { asRelayInternals } from '../../harness/stubs/relayInternals';
+import { contractAddress1, contractAddress2, contractHash1, contractId1 } from '../../relay/helpers';
 import Assertions, { requestIdRegex } from '../helpers/assertions';
 import RelayCalls from '../helpers/constants';
 import { Utils } from '../helpers/utils';
