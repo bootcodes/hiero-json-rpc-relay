@@ -3,6 +3,7 @@
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
+import { nanOrNumberTo0x } from '../../../../src/relay/formatters';
 import { Transaction, Transaction1559, Transaction2930 } from '../../../../src/relay/lib/model';
 import { RequestDetails } from '../../../../src/relay/lib/types';
 import RelayAssertions from '../../../harness/assertions/relayAssertions';
@@ -350,15 +351,18 @@ describe('@ethGetTransactionByHash eth_getTransactionByHash tests', async functi
   });
 
   it('returns reverted transactions', async function () {
+    const uniqueTxHash = '0x29cad7b827375d12d73af57b6a3e84353645fd31305ea58ff52dda53ec640533';
     restMock
-      .onGet(`contracts/results/${DEFAULT_TX_HASH}?hbar=false`)
+      .onGet(`contracts/results/${uniqueTxHash}?hbar=false`)
       .reply(200, JSON.stringify(DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH_REVERTED));
 
-    const result = await ethImpl.getTransactionByHash(DEFAULT_TX_HASH, requestDetails);
+    const result = await ethImpl.getTransactionByHash(uniqueTxHash, requestDetails);
+    // the reverted fixture reports '0x' for both fee caps and its own amount
     RelayAssertions.assertTransaction(result, {
       ...DEFAULT_TRANSACTION,
-      maxFeePerGas: '0xc5e7f2b400',
-      maxPriorityFeePerGas: '0x9bff1cac00',
+      maxFeePerGas: '0x0',
+      maxPriorityFeePerGas: '0x0',
+      value: nanOrNumberTo0x(DEFAULT_DETAILED_CONTRACT_RESULT_BY_HASH_REVERTED.amount),
     });
   });
 
