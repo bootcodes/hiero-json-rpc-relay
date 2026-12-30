@@ -4,7 +4,6 @@ import { Hbar, HbarUnit } from '@hiero-ledger/sdk';
 import { expect } from 'chai';
 import crypto from 'crypto';
 import { ethers } from 'ethers';
-import * as sinon from 'sinon';
 
 import { type Eth, type JsonRpcError } from '../../src/relay';
 import { numberTo0x, toHash32 } from '../../src/relay/formatters';
@@ -1096,23 +1095,4 @@ export const verifyResult = async <T>(
       await expect(func()).to.eventually.be.rejected;
     }
   }
-};
-
-export const createMockRedisClient = (
-  options: { connectRejects?: boolean; evalRejects?: boolean } = {},
-): { connect: sinon.SinonStub; on: sinon.SinonStub; eval: sinon.SinonStub; quit: sinon.SinonStub } => {
-  const { connectRejects = false, evalRejects = false } = options;
-
-  const connectStub = connectRejects
-    ? sinon.stub().rejects(new Error('Redis connection failed'))
-    : sinon.stub().resolves();
-
-  const evalStub = evalRejects ? sinon.stub().rejects(new Error('Redis operation failed')) : sinon.stub();
-
-  return {
-    connect: connectStub,
-    on: sinon.stub(),
-    eval: evalStub,
-    quit: sinon.stub(),
-  };
 };
