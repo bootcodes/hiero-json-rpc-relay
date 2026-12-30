@@ -48,7 +48,7 @@ import {
   MAX_GAS_LIMIT_HEX,
   NO_TRANSACTIONS,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
 
 use(chaiAsPromised);
@@ -62,7 +62,6 @@ describe('@ethSendRawTransaction eth_sendRawTransaction spec', async function ()
     restMock,
     hapiServiceInstance,
     ethImpl,
-    cacheService,
     registry,
   }: {
     restMock: MockAdapter;
@@ -71,7 +70,7 @@ describe('@ethSendRawTransaction eth_sendRawTransaction spec', async function ()
     cacheService: ICacheClient;
     // eslint-disable-next-line @typescript-eslint/consistent-type-imports
     registry: import('prom-client').Registry;
-  } = generateEthTestEnv();
+  } = useEthEnv();
 
   const requestDetails = new RequestDetails({ requestId: 'eth_sendRawTransactionTest', ipAddress: '0.0.0.0' });
 
@@ -104,9 +103,6 @@ describe('@ethSendRawTransaction eth_sendRawTransaction spec', async function ()
   };
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
     sdkClientStub = sinon.createStubInstance(SDKClient);
     getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
@@ -132,7 +128,6 @@ describe('@ethSendRawTransaction eth_sendRawTransaction spec', async function ()
 
   this.afterEach(() => {
     getSdkClientStub.restore();
-    restMock.resetHandlers();
   });
 
   describe('eth_sendRawTransaction', async function () {
