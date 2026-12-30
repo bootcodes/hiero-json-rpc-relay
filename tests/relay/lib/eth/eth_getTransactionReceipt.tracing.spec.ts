@@ -57,6 +57,8 @@ describe('eth_getTransactionReceipt transaction tracing fallback', function () {
     );
   };
 
+  // Each test builds its env with generateEthTestEnv, not useEthEnv, so the TX_STATUS_TRACING override is already in
+  // place when the tracing service is constructed.
   withOverriddenEnvsInMochaTest({ TX_STATUS_TRACING: true }, function () {
     it('surfaces a -32003 error for a rejected trace when the Mirror Node has nothing', async function () {
       const { ethImpl, restMock, transactionTracingService, cacheService } = generateEthTestEnv();

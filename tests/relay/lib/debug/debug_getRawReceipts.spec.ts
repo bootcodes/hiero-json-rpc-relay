@@ -15,6 +15,7 @@ describe('debug_getRawReceipts', function () {
   this.timeout(10000);
   const registry = new Registry();
 
+  // Not useEthEnv: the env only supplies services for DebugImpl; this suite never uses its REST mock.
   const {
     cacheService,
     mirrorNodeInstance,

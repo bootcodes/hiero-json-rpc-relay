@@ -59,6 +59,7 @@ let debugService: DebugImpl;
 
 describe('Debug API Test Suite', async function () {
   this.timeout(10000);
+  // Not useEthEnv: this suite builds its own Mirror Node client and REST mocks below, so the env only supplies services.
   const { cacheService, hapiServiceInstance, transactionPoolService, transactionTracingService, lockService } =
     generateEthTestEnv(true);
   const requestDetails = new RequestDetails({ requestId: 'debugTest', ipAddress: '0.0.0.0' });

@@ -58,6 +58,8 @@ describe('eth_sendRawTransaction transaction tracing', function () {
     return { parsedTx: Transaction.from(signed), transactionBuffer: Buffer.from(signed.replace(/^0x/, ''), 'hex') };
   };
 
+  // Each test builds its env with generateEthTestEnv, not useEthEnv, so the TX_STATUS_TRACING override is already in
+  // place when the tracing service is constructed.
   withOverriddenEnvsInMochaTest({ TX_STATUS_TRACING: true }, function () {
     afterEach(() => sinon.restore());
 
