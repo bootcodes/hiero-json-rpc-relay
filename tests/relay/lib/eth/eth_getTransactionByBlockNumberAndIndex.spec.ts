@@ -4,11 +4,9 @@ import type MockAdapter from 'axios-mock-adapter';
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import * as _ from 'lodash';
-import sinon from 'sinon';
 
 import { type Eth } from '../../../../src/relay';
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { SDKClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import { predefined } from '../../../../src/relay/lib/errors/JsonRpcError';
 import { type Transaction } from '../../../../src/relay/lib/model';
@@ -34,13 +32,9 @@ import {
   SYNTHETIC_TX_HASH,
 } from '../../../harness/fixtures/eth';
 import { contractResultsByNumberByIndexURL } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 function verifyAggregatedInfo(result: Transaction | null): void {
   // verify aggregated info
@@ -58,11 +52,10 @@ describe('@ethGetTransactionByBlockNumberAndIndex using MirrorNode', async funct
   this.timeout(10000);
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
-  }: { restMock: MockAdapter; hapiServiceInstance: HAPIService; ethImpl: Eth; cacheService: ICacheClient } =
-    generateEthTestEnv();
+  }: { restMock: MockAdapter; hapiServiceInstance: HAPIService; ethImpl: Eth; cacheService: ICacheClient } = useEthEnv({
+    stubSdkClient: true,
+  });
 
   const requestDetails = new RequestDetails({
     requestId: 'eth_getTransactionByBlockNumberAndIndexTest',
@@ -70,11 +63,6 @@ describe('@ethGetTransactionByBlockNumberAndIndex using MirrorNode', async funct
   });
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
     restMock.onGet(`accounts/${defaultContractResults.results[0].from}?transactions=false`).reply(200);
     restMock.onGet(`accounts/${defaultContractResults.results[1].from}?transactions=false`).reply(200);
@@ -86,11 +74,6 @@ describe('@ethGetTransactionByBlockNumberAndIndex using MirrorNode', async funct
     restMock.onGet(`contracts/${defaultContractResults.results[1].to}`).reply(200);
     restMock.onGet(`tokens/${defaultContractResults.results[0].contract_id}`).reply(200);
     restMock.onGet(`tokens/${defaultContractResults.results[1].contract_id}`).reply(200);
-  });
-
-  this.afterEach(() => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
   });
 
   it('eth_getTransactionByBlockNumberAndIndex with match', async function () {

@@ -10,26 +10,19 @@ import RelayAssertions from '../../../harness/assertions/relayAssertions';
 import { toHex } from '../../../harness/builders/primitives';
 import { overrideEnvsInMochaDescribe } from '../../../harness/env/overrideEnvs';
 import { DEFAULT_NETWORK_FEES, NOT_FOUND_RES } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
 describe('@ethGasPrice Gas Price spec', async function () {
   this.timeout(10000);
-  const { restMock, ethImpl, cacheService } = generateEthTestEnv();
+  const { restMock, ethImpl, cacheService } = useEthEnv();
 
   const requestDetails = new RequestDetails({ requestId: 'eth_getPriceTest', ipAddress: '0.0.0.0' });
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
-  });
-
-  this.afterEach(() => {
-    restMock.resetHandlers();
   });
 
   describe('@ethGasPrice', async function () {

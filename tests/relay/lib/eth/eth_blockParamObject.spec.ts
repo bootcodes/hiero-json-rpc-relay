@@ -15,14 +15,12 @@ import {
   DEFAULT_NETWORK_FEES,
   MOCK_BALANCE_RES,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 describe('@ethBlockParamObject EIP-1898 block identifier objects', async function () {
   this.timeout(10000);
 
-  const { restMock, web3Mock, ethImpl, cacheService, commonService, mirrorNodeInstance, transactionPoolService } =
-    generateEthTestEnv();
+  const { restMock, web3Mock, ethImpl, cacheService, transactionPoolService } = useEthEnv({ workersPool: true });
   const dispatcher = new RpcMethodDispatcher(
     registerRpcMethods([{ namespace: 'eth', serviceImpl: ethImpl }]),
     pino({ level: 'silent' }),
@@ -89,13 +87,7 @@ describe('@ethBlockParamObject EIP-1898 block identifier objects', async functio
 
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
-  before(async () => {
-    await mockWorkersPool(mirrorNodeInstance, commonService, cacheService);
-  });
-
   beforeEach(async () => {
-    await cacheService.clear();
-    restMock.reset();
     web3Mock.reset();
 
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
@@ -116,7 +108,6 @@ describe('@ethBlockParamObject EIP-1898 block identifier objects', async functio
 
   afterEach(() => {
     sinon.restore();
-    restMock.resetHandlers();
     web3Mock.resetHandlers();
   });
 

@@ -23,7 +23,7 @@ import {
   MIRROR_NODE_DEPLOYED_BYTECODE,
   NO_TRANSACTIONS,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
@@ -39,7 +39,7 @@ function entityIdToEvmAddress(entityId: string): string {
 
 describe('@ethGetCode using MirrorNode', async function () {
   this.timeout(10000);
-  const { restMock, ethImpl, cacheService } = generateEthTestEnv();
+  const { restMock, ethImpl } = useEthEnv();
   const earlyBlockParams = ['0x0', '0x369ABF', 'earliest'];
   const otherValidBlockParams = [null, 'latest', 'pending', 'finalized', 'safe'];
   const invalidBlockParam = ['hedera', 'ethereum', '0xhbar', '0x369ABF369ABF369ABF'];
@@ -49,10 +49,6 @@ describe('@ethGetCode using MirrorNode', async function () {
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
 
     restMock.onGet(`accounts/${CONTRACT_ADDRESS_1}?limit=100`).reply(404, null);
@@ -73,10 +69,6 @@ describe('@ethGetCode using MirrorNode', async function () {
         ],
       }),
     );
-  });
-
-  this.afterEach(() => {
-    restMock.resetHandlers();
   });
 
   describe('eth_getCode', async function () {

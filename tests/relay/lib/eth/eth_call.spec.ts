@@ -7,7 +7,6 @@ import sinon from 'sinon';
 
 import { ConfigService } from '../../../../src/config-service/services';
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { SDKClient } from '../../../../src/relay/lib/clients';
 import constants from '../../../../src/relay/lib/constants';
 import { __test__ as cacheDecoratorInternals } from '../../../../src/relay/lib/decorators/cache.decorator';
 import { JsonRpcError, predefined } from '../../../../src/relay/lib/errors/JsonRpcError';
@@ -49,8 +48,7 @@ import {
 } from '../../../harness/fixtures/eth';
 import { mockData } from '../../../harness/fixtures/mockData';
 import { MIRROR_NODE_BLACKLISTED_ADDRESS } from '../../../harness/fixtures/values';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider, type SdkClientProvider } from '../../../harness/stubs/hapiService';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
@@ -59,12 +57,9 @@ interface ContractServiceTest extends ContractService {
   callMirrorNode(): ContractService['callMirrorNode'];
 }
 
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStubbedMember<SdkClientProvider['getSDKClient']>;
-
 describe('@ethCall Eth Call spec', async function () {
   this.timeout(10000);
-  const { restMock, web3Mock, hapiServiceInstance, ethImpl, cacheService } = generateEthTestEnv();
+  const { restMock, web3Mock, hapiServiceInstance, ethImpl } = useEthEnv({ stubSdkClient: true });
 
   const contractService = ethImpl['contractService'] as ContractServiceTest;
 
@@ -73,11 +68,6 @@ describe('@ethCall Eth Call spec', async function () {
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
     restMock.onGet(`accounts/${ACCOUNT_ADDRESS_1}${NO_TRANSACTIONS}`).reply(
       200,
@@ -86,11 +76,6 @@ describe('@ethCall Eth Call spec', async function () {
         evm_address: ACCOUNT_ADDRESS_1,
       }),
     );
-  });
-
-  this.afterEach(() => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
   });
 
   describe('state override parameter binding', () => {

@@ -18,14 +18,14 @@ import {
   EARLIEST_MAINNET_GAS_PRICE_HEX,
   NOT_FOUND_RES,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 use(chaiAsPromised);
 
 type FeeHistoryResult = { [K in keyof IFeeHistory]-?: NonNullable<IFeeHistory[K]> };
 
 describe('@ethFeeHistory using MirrorNode', async function () {
   this.timeout(10000);
-  const { restMock, ethImpl, cacheService } = generateEthTestEnv();
+  const { restMock, ethImpl, cacheService } = useEthEnv();
 
   const requestDetails = new RequestDetails({ requestId: 'eth_feeHistoryTest', ipAddress: '0.0.0.0' });
 
@@ -36,15 +36,8 @@ describe('@ethFeeHistory using MirrorNode', async function () {
     `blocks?block.number=gte:${from}&block.number=lte:${to}&limit=100&order=asc`;
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
     restMock.onGet('network/fees').reply(200, DEFAULT_NETWORK_FEES);
     restMock.onGet(/contracts\/results.*limit=1&order=desc&hbar=false/).reply(200, JSON.stringify({ results: [] }));
-  });
-
-  this.afterEach(() => {
-    restMock.resetHandlers();
   });
 
   describe('eth_feeHistory with ... param', function () {

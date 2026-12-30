@@ -4,11 +4,9 @@ import type MockAdapter from 'axios-mock-adapter';
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { ethers } from 'ethers';
-import sinon from 'sinon';
 
 import { type Eth, predefined } from '../../../../src/relay';
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { SDKClient } from '../../../../src/relay/lib/clients';
 import type { ICacheClient } from '../../../../src/relay/lib/clients/cache/ICacheClient';
 import constants from '../../../../src/relay/lib/constants';
 import type HAPIService from '../../../../src/relay/lib/services/hapiService/hapiService';
@@ -30,23 +28,18 @@ import {
   MOST_RECENT_BLOCK,
   OLDER_BLOCK,
 } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: sinon.SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: sinon.SinonStub;
 
 describe('@ethGetStorageAt eth_getStorageAt spec', async function () {
   this.timeout(10000);
   const {
     restMock,
-    hapiServiceInstance,
     ethImpl,
-    cacheService,
-  }: { restMock: MockAdapter; hapiServiceInstance: HAPIService; ethImpl: Eth; cacheService: ICacheClient } =
-    generateEthTestEnv();
+  }: { restMock: MockAdapter; hapiServiceInstance: HAPIService; ethImpl: Eth; cacheService: ICacheClient } = useEthEnv({
+    stubSdkClient: true,
+  });
   const requestDetails = new RequestDetails({ requestId: 'eth_getStorageAtTest', ipAddress: '0.0.0.0' });
   function confirmResult(result: string): void {
     expect(result).to.exist;
@@ -57,21 +50,10 @@ describe('@ethGetStorageAt eth_getStorageAt spec', async function () {
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
   this.beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-
-    sdkClientStub = sinon.createStubInstance(SDKClient);
-    getSdkClientStub = sinon.stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
     restMock.onGet(`blocks/${BLOCK_NUMBER}`).reply(200, JSON.stringify(DEFAULT_BLOCK));
     restMock.onGet(`blocks/${BLOCK_HASH}`).reply(200, JSON.stringify(DEFAULT_BLOCK));
     restMock.onGet(BLOCKS_LIMIT_ORDER_URL).reply(200, JSON.stringify(MOST_RECENT_BLOCK));
-  });
-
-  this.afterEach(() => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
   });
 
   describe('eth_getStorageAt', async function () {

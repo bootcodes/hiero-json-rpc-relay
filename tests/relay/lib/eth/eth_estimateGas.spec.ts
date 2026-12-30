@@ -4,11 +4,10 @@ import type MockAdapter from 'axios-mock-adapter';
 import { expect, use } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { AbiCoder, keccak256, type Transaction } from 'ethers';
-import { createStubInstance, type SinonSpyCall, type SinonStub, type SinonStubbedInstance, spy, stub } from 'sinon';
+import { type SinonSpyCall, type SinonStub, spy, stub } from 'sinon';
 
 import { type Eth, JsonRpcError } from '../../../../src/relay';
 import { numberTo0x } from '../../../../src/relay/formatters';
-import { SDKClient } from '../../../../src/relay/lib/clients';
 import constants from '../../../../src/relay/lib/constants';
 import { predefined } from '../../../../src/relay/lib/errors/JsonRpcError';
 import { EthImpl } from '../../../../src/relay/lib/eth';
@@ -43,20 +42,16 @@ import {
 } from '../../../harness/fixtures/eth';
 import { mockData } from '../../../harness/fixtures/mockData';
 import { MIRROR_NODE_BLACKLISTED_ADDRESS } from '../../../harness/fixtures/values';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { asSdkClientProvider } from '../../../harness/stubs/hapiService';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
-
-let sdkClientStub: SinonStubbedInstance<SDKClient>;
-let getSdkClientStub: SinonStub<[], SDKClient>;
 let ethImplOverridden: Eth;
 const gasTxBaseCost = numberTo0x(constants.TX_BASE_COST);
 
 describe('@ethEstimateGas Estimate Gas spec', async function () {
   this.timeout(10000);
   const { restMock, web3Mock, hapiServiceInstance, ethImpl, cacheService, mirrorNodeInstance, logger, registry } =
-    generateEthTestEnv();
+    useEthEnv({ stubSdkClient: true });
 
   const contractService = ethImpl['contractService'] as ContractService;
   const requestDetails = new RequestDetails({ requestId: 'eth_estimateGasTest', ipAddress: '0.0.0.0' });
@@ -91,13 +86,7 @@ describe('@ethEstimateGas Estimate Gas spec', async function () {
   });
 
   this.beforeEach(async () => {
-    // reset cache and mocks
-    await cacheService.clear();
-    restMock.reset();
     web3Mock.reset();
-    sdkClientStub = createStubInstance(SDKClient);
-
-    getSdkClientStub = stub(asSdkClientProvider(hapiServiceInstance), 'getSDKClient').returns(sdkClientStub);
     const storage = new LocalPendingTransactionStorage();
     const lockService = new LockService({
       acquireLock: async () => undefined,
@@ -123,8 +112,6 @@ describe('@ethEstimateGas Estimate Gas spec', async function () {
   });
 
   this.afterEach(() => {
-    getSdkClientStub.restore();
-    restMock.resetHandlers();
     web3Mock.resetHandlers();
   });
 

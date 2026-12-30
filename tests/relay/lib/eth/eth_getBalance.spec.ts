@@ -32,8 +32,7 @@ import {
   TINYBAR_TO_WEIBAR_COEF_BIGINT,
 } from '../../../harness/fixtures/eth';
 import { balancesByAccountIdByTimestampURL } from '../../../harness/fixtures/eth';
-import { generateEthTestEnv } from '../../../harness/lifecycle/ethTestEnv';
-import { mockWorkersPool } from '../../../harness/stubs/workersPool';
+import { useEthEnv } from '../../../harness/lifecycle/useEthEnv';
 
 use(chaiAsPromised);
 
@@ -44,15 +43,13 @@ describe('@ethGetBalance using MirrorNode', async function () {
     restMock,
     ethImpl,
     cacheService,
-    commonService,
-    mirrorNodeInstance,
   }: {
     restMock: MockAdapter;
     ethImpl: EthImpl;
     cacheService: ICacheClient;
     commonService: CommonService;
     mirrorNodeInstance: MirrorNodeClient;
-  } = generateEthTestEnv();
+  } = useEthEnv({ workersPool: true });
 
   const requestDetails = new RequestDetails({ requestId: 'eth_getBalanceTest', ipAddress: '0.0.0.0' });
 
@@ -60,20 +57,8 @@ describe('@ethGetBalance using MirrorNode', async function () {
 
   overrideEnvsInMochaDescribe({ ETH_GET_TRANSACTION_COUNT_MAX_BLOCK_RANGE: 1 });
 
-  before(async () => {
-    await mockWorkersPool(mirrorNodeInstance, commonService, cacheService);
-  });
-
   beforeEach(async () => {
-    // reset cache and restMock
-    await cacheService.clear();
-    restMock.reset();
-
     restMock.onGet('network/fees').reply(200, JSON.stringify(DEFAULT_NETWORK_FEES));
-  });
-
-  afterEach(() => {
-    restMock.resetHandlers();
   });
 
   it('should return balance from mirror node', async () => {
